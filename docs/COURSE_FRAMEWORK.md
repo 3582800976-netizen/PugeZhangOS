@@ -10,6 +10,9 @@
 | Lab 4 | [lab4/course](../lab4/course/README.md) | `11fd5f65bfc9fbc826a6388849aba9cbb3ed016a` | 66 |
 | Lab 5 | [lab5/course](../lab5/course/README.md) | `4a0f4b72b17968d1430f32e40d8bef202ae544f4` | 89 |
 | Lab 6 | [lab6/course](../lab6/course/README.md) | `7effc11729eaeb2231d49f0cdcf41619da5e9ca4` | 83 |
+| Lab 7 | [lab7/course](../lab7/course/README.md) | `393b5226eee758f16f607c22d36faaf3649c5c50` | 94 |
+
+Lab 7 于 2026-11-23 导入并逐文件核对原始 Git blob。随后将 Lab 6 的启动、内存与进程实现接入该框架，完成镜像生成、磁盘中断、块缓存、位图及 11 个实验调用。三组老师用例已在 QEMU 验证，实板适配待验证。见 [Lab 7 实现与运行](../lab7/README.md)。
 
 课程框架的主要代码在 `src/kernel/`；后续实验还有 `src/user/` 和 `spec/`。每个实验具体任务、允许直接沿用的文件和需要填写的内容，以相应指导书和规格为准。老师的后续分支还包含前阶段的空函数，因此必须把前阶段完成的工作按接口与课程更新正确衔接，不能只看目录就认为前面的功能已经完成。
 

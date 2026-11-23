@@ -1,0 +1,7 @@
+superblock-cpu1: PASS
+superblock-cpu2: PASS
+bitmap-cpu2: PASS
+buffer-cpu2: PASS
+guards-cpu2: PASS
+truncated-disk-cpu2: PASS
+summary failures=0
