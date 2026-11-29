@@ -1,0 +1,9 @@
+boot-cpu1: PASS
+boot-cpu2: PASS
+inode-life-cpu2: PASS
+inode-data-cpu2: PASS
+dentry-cpu2: PASS
+path-cpu2: PASS
+path-remount-cpu2: PASS
+edges-cpu2: PASS
+summary failures=0

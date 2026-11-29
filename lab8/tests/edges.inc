@@ -1,0 +1,38 @@
+inode_t *root_dir = path_to_inode("////");
+assert(root_dir != NULL && root_dir->inode_num == ROOT_INODE, "root path");
+inode_put(root_dir);
+assert(path_to_inode("ABCD.txt") == NULL, "relative path accepted");
+assert(path_to_inode("/ABCD.txt/child") == NULL, "path through regular file");
+assert(path_to_inode("/missing") == NULL, "missing path found");
+char leaf[MAXLEN_FILENAME];
+assert(path_to_parent_inode("////", leaf) == NULL, "root has no parent component");
+
+inode_t *dir = inode_create(INODE_TYPE_DIR, INODE_MAJOR_DEFAULT, INODE_MINOR_DEFAULT);
+inode_t *file = inode_create(INODE_TYPE_DATA, INODE_MAJOR_DEFAULT, INODE_MINOR_DEFAULT);
+assert(dir != NULL && file != NULL, "test inodes");
+inode_lock(dir);
+char long_name[MAXLEN_FILENAME + 1];
+memset(long_name, 'x', MAXLEN_FILENAME);
+long_name[MAXLEN_FILENAME] = '\0';
+assert(dentry_create(dir, file->inode_num, long_name) == INVALID_INODE_NUM, "name too long");
+assert(dentry_create(dir, file->inode_num, "part/name") == INVALID_INODE_NUM, "slash in name");
+assert(dentry_create(dir, file->inode_num, "a") == 0, "first slot");
+assert(dentry_create(dir, file->inode_num, "a") == INVALID_INODE_NUM, "duplicate name");
+assert(dentry_create(dir, file->inode_num, "b") == sizeof(dentry_t), "second slot");
+assert(dentry_delete(dir, "a") == file->inode_num, "create directory hole");
+assert(dentry_search(dir, "b") == file->inode_num, "lookup after hole");
+assert(dentry_create(dir, file->inode_num, "c") == 0, "hole reuse");
+assert(dentry_delete(dir, "absent") == INVALID_INODE_NUM, "missing delete");
+dir->disk_info.nlink = 0;
+inode_unlock(dir);
+inode_put(dir);
+
+inode_lock(file);
+char source[] = "file", value[2];
+assert(inode_write_data(file, 1, 1, source, false) == 0, "sparse write accepted");
+assert(inode_write_data(file, 0, sizeof(source), source, false) == sizeof(source), "file write");
+assert(inode_read_data(file, sizeof(source), 1, value, false) == 0, "read past EOF");
+assert(inode_read_data(file, sizeof(source) - 1, 2, value, false) == 1 && value[0] == '\0', "short EOF read");
+file->disk_info.nlink = 0;
+inode_unlock(file);
+inode_put(file);
