@@ -1,34 +1,40 @@
 #include "mod.h"
 
-// 跳转表: 系统调用号 -> 系统调用服务函数
-static uint64 (*syscalls[SYS_MAX_NUM + 1])(void) = {
+static uint64 (*const syscalls[SYS_MAX_NUM + 1])(void) = {
     [SYS_brk] sys_brk,
     [SYS_mmap] sys_mmap,
     [SYS_munmap] sys_munmap,
-    [SYS_print_str] sys_print_str,
-    [SYS_print_int] sys_print_int,
-    [SYS_getpid] sys_getpid,
     [SYS_fork] sys_fork,
     [SYS_wait] sys_wait,
     [SYS_exit] sys_exit,
     [SYS_sleep] sys_sleep,
+    [SYS_getpid] sys_getpid,
+    [SYS_exec] sys_exec,
+    [SYS_open] sys_open,
+    [SYS_close] sys_close,
+    [SYS_read] sys_read,
+    [SYS_write] sys_write,
+    [SYS_lseek] sys_lseek,
+    [SYS_dup] sys_dup,
+    [SYS_fstat] sys_fstat,
+    [SYS_get_dentries] sys_get_dentries,
+    [SYS_mkdir] sys_mkdir,
+    [SYS_chdir] sys_chdir,
+    [SYS_print_cwd] sys_print_cwd,
+    [SYS_link] sys_link,
+    [SYS_unlink] sys_unlink,
 };
 
-// 基于系统调用表的请求跳转
-void syscall()
+void syscall(void)
 {
     proc_t *p = myproc();
-
     assert(p != NULL && p->tf != NULL, "syscall: missing process context");
-    uint64 sys_num = p->tf->a7;
-    if (sys_num > SYS_MAX_NUM || syscalls[sys_num] == NULL)
-    {
-        p->tf->a0 = (uint64)-1;
-    }
-    else
-    {
-        p->tf->a0 = syscalls[sys_num]();
-    }
+    uint64 number = p->tf->a7;
+    uint64 result = (uint64)-1;
+    if (number <= SYS_MAX_NUM && syscalls[number] != NULL)
+        result = syscalls[number]();
+    // Successful exec has already installed a new trapframe.
+    p->tf->a0 = result;
 }
 
 /*
@@ -85,4 +91,18 @@ int arg_str(int n, char *buf, int maxlen)
     if (buf == NULL || maxlen <= 0)
         return -1;
     return uvm_copyin_str(p->pgtbl, (uint64)buf, addr, (uint32)maxlen);
+}
+
+int arg_fd(int n, uint32 *pfd, file_t **pfile)
+{
+    uint64 fd;
+    arg_uint64(n, &fd);
+    proc_t *p = myproc();
+    if (fd >= N_OPEN_FILE_PER_PROC || p->open_file[fd] == NULL)
+        return -1;
+    if (pfd != NULL)
+        *pfd = (uint32)fd;
+    if (pfile != NULL)
+        *pfile = p->open_file[fd];
+    return 0;
 }

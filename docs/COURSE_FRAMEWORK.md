@@ -12,10 +12,13 @@
 | Lab 6 | [lab6/course](../lab6/course/README.md) | `7effc11729eaeb2231d49f0cdcf41619da5e9ca4` | 83 |
 | Lab 7 | [lab7/course](../lab7/course/README.md) | `393b5226eee758f16f607c22d36faaf3649c5c50` | 94 |
 | Lab 8 | [lab8/course](../lab8/course/README.md) | `0071e8444ce176ffa7132b3cc672bd7f626e6ed4` | 94 |
+| Lab 9 | [lab9/course](../lab9/course/README.md) | `8dc3abe1738c36574cb586e1437595d6ed21ab5c` | 105 |
 
 Lab 7 于 2026-11-23 导入并逐文件核对原始 Git blob。随后将 Lab 6 的启动、内存与进程实现接入该框架，完成镜像生成、磁盘中断、块缓存、位图及 11 个实验调用。三组老师用例已在 QEMU 验证，实板适配待验证。见 [Lab 7 实现与运行](../lab7/README.md)。
 
 Lab 8 于 2026-11-29 从固定提交导入，逐文件核对原始 Git blob 后省去系统生成的 `.DS_Store`。原始模板仍缺少前序的 `spinlock_t` 声明。继承 Lab 7 实现后，在原有 `fs/` 层接入带根目录的镜像、inode、目录项和路径查找。老师四组场景已在 QEMU 验证。[Lab 8 实现与运行](../lab8/README.md)
+
+Lab 9 于 2026-11-30 从固定提交导入。逐文件核对原始 Git blob，省去 `.DS_Store`。在老师布局中继承 Lab 8 的文件组织，接入文件描述符、设备、22 个系统调用、ELF 加载与基础 Shell。保留老师的四个用户程序，已在 QEMU 运行。[Lab 9 实现与运行](../lab9/README.md)
 
 课程框架的主要代码在 `src/kernel/`；后续实验还有 `src/user/` 和 `spec/`。每个实验具体任务、允许直接沿用的文件和需要填写的内容，以相应指导书和规格为准。老师的后续分支还包含前阶段的空函数，因此必须把前阶段完成的工作按接口与课程更新正确衔接，不能只看目录就认为前面的功能已经完成。
 

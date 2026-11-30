@@ -49,8 +49,16 @@ static void proc_return()
     assert(p != NULL && spinlock_holding(&p->lk), "proc_return: no process lock");
     spinlock_release(&p->lk);
     // Only the first process reaches this point before any fork. Disk I/O can sleep here.
-    if (p == proczero)
+    if (p == proczero) {
         fs_init();
+        p->cwd = inode_get(ROOT_INODE);
+        assert(p->cwd != NULL, "proc_return: no root directory");
+        p->open_file[0] = file_open("/dev/stdin", FILE_OPEN_READ);
+        p->open_file[1] = file_open("/dev/stdout", FILE_OPEN_WRITE);
+        p->open_file[2] = file_open("/dev/stderr", FILE_OPEN_WRITE);
+        assert(p->open_file[0] && p->open_file[1] && p->open_file[2],
+               "proc_return: could not open standard devices");
+    }
     trap_user_return();
     panic("proc_return: returned from user entry");
 }
@@ -88,6 +96,9 @@ proc_t *proc_alloc()
         p->pgtbl = NULL;
         p->mmap = NULL;
         p->heap_top = 0;
+        p->heap_floor = 0;
+        p->cwd = NULL;
+        memset(p->open_file, 0, sizeof(p->open_file));
         p->ustack_npage = 0;
         p->sleep_space = NULL;
         p->exit_code = 0;
@@ -120,6 +131,9 @@ void proc_free(proc_t *p)
 {
     assert(p != NULL && spinlock_holding(&p->lk), "proc_free: no process lock");
     assert(p->state != RUNNING, "proc_free: process is running");
+    assert(p->cwd == NULL, "proc_free: working directory still held");
+    for (int i = 0; i < N_OPEN_FILE_PER_PROC; i++)
+        assert(p->open_file[i] == NULL, "proc_free: descriptor still held");
     if (p->pgtbl != NULL) {
         uvm_destroy_pgtbl(p->pgtbl);
         p->pgtbl = NULL;
@@ -140,6 +154,7 @@ void proc_free(proc_t *p)
     p->pid = 0;
     p->name[0] = '\0';
     p->heap_top = 0;
+    p->heap_floor = 0;
     p->ustack_npage = 0;
     p->sleep_space = NULL;
     p->exit_code = 0;
@@ -206,6 +221,7 @@ void proc_make_first()
         goto failed;
     }
     p->heap_top = USER_BASE + PGSIZE;
+    p->heap_floor = p->heap_top;
     p->ustack_npage = 1;
     p->tf->user_to_kern_epc = USER_BASE;
     p->tf->sp = TRAPFRAME;
@@ -232,6 +248,7 @@ int proc_fork()
     if (child == NULL)
         return -1;
     child->heap_top = parent->heap_top;
+    child->heap_floor = parent->heap_floor;
     child->ustack_npage = parent->ustack_npage;
     mmap_region_t **tail = &child->mmap;
     for (mmap_region_t *region = parent->mmap; region != NULL; region = region->next) {
@@ -245,12 +262,16 @@ int proc_fork()
         *tail = copy;
         tail = &copy->next;
     }
-    if (uvm_copy_pgtbl(parent->pgtbl, child->pgtbl, parent->heap_top,
+    if (uvm_copy_pgtbl(parent->pgtbl, child->pgtbl, parent->heap_floor, parent->heap_top,
                        parent->ustack_npage, parent->mmap) < 0)
         goto failed;
     memmove(child->tf, parent->tf, sizeof(*child->tf));
     child->tf->a0 = 0; // 子进程看到 fork 返回 0。
     memmove(child->name, parent->name, sizeof(child->name));
+    child->cwd = inode_dup(parent->cwd);
+    for (int i = 0; i < N_OPEN_FILE_PER_PROC; i++)
+        if (parent->open_file[i] != NULL)
+            child->open_file[i] = file_dup(parent->open_file[i]);
     int pid = child->pid;
 
     // 状态为 EMBRYO 时其他核心不会运行它；按 wait_lk → 进程锁顺序发布。
@@ -326,6 +347,15 @@ void proc_exit(int exit_code)
 {
     proc_t *p = myproc();
     assert(p != NULL, "proc_exit: no current process");
+    // Closing the final file reference can perform disk I/O. Do this before wait locks.
+    for (int i = 0; i < N_OPEN_FILE_PER_PROC; i++) {
+        file_t *file = p->open_file[i];
+        p->open_file[i] = NULL;
+        if (file != NULL)
+            file_close(file);
+    }
+    inode_put(p->cwd);
+    p->cwd = NULL;
     spinlock_acquire(&wait_lk);
     proc_reparent(p);
     if (p->parent != NULL) {

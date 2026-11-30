@@ -13,8 +13,9 @@
 | Lab 6 | [课件](../lab6/docs/reference/拔尖班-lab-6.pptx) · [Lab 4–6 串讲](../lab6/docs/reference/Lab4-Lab6串讲.pptx) · [完整课程资料归档](../lab6/docs/reference/README.md) | 串讲于 2026-11-24 更新 |
 | Lab 7 | [指导书、源码和测试图](../lab7/course/README.md) · [本地导入说明](../lab7/README.md) | `lab7` 分支已归档；主分支 `lab-ppt/` 暂未列出独立 Lab 7 课件 |
 | Lab 8 | [指导书、源码和测试图](../lab8/course/README.md) · [本地实验入口](../lab8/README.md) | `lab8` 分支提交 `0071e84`，2026-11-18 |
+| Lab 9 | [指导书、源码和测试图](../lab9/course/README.md) · [本地实验入口](../lab9/README.md) | `lab9` 分支提交 `8dc3abe`，2026-11-18 |
 
-2026-11-29 核对 [ECNU OSLab Gitee 仓库](https://gitee.com/christinaaa/ecnu-oslab-2026-task)。主分支最新提交 `0ff94fe` 于 2026-11-24 17:50（北京时间）更新 Lab 4–6 串讲课件。该版本的 `lab-ppt/` 含 Lab 0～6 的单独课件和两份串讲。实验分支发布至 [Lab 9](https://gitee.com/christinaaa/ecnu-oslab-2026-task/tree/lab9)，提交 `8dc3abe` 于 2026-11-18；本地已导入 Lab 8。
+2026-11-29 核对 [ECNU OSLab Gitee 仓库](https://gitee.com/christinaaa/ecnu-oslab-2026-task)。主分支提交 `0ff94fe` 于 2026-11-24 17:50（北京时间）更新 Lab 4–6 串讲课件。该版本的 `lab-ppt/` 含 Lab 0～6 的单独课件和两份串讲。2026-11-30 核对并导入 [Lab 9](https://gitee.com/christinaaa/ecnu-oslab-2026-task/tree/lab9) 的 `8dc3abe`。
 
 ## 文件完整性
 

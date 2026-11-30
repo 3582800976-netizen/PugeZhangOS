@@ -17,7 +17,7 @@
 | Lab 6 | 多个程序怎样共享 CPU、创建和结束 | 调度、上下文切换、睡眠/唤醒、生命周期 | [规划](../lab6/README.md) |
 | Lab 7 | 怎样读写磁盘并复用数据块 | 磁盘驱动接入、块缓存、位图分配 | [已实现并在 QEMU 验证](../lab7/README.md) |
 | Lab 8 | 怎样由路径找到文件内容 | inode、目录项、绝对路径解析 | [已实现并在 QEMU 验证](../lab8/README.md) |
-| Lab 9 | 用户怎样使用文件和 Shell | 文件对象/描述符、文件系统调用、exec、用户 Shell | [规划](../lab9/README.md) |
+| Lab 9 | 用户怎样使用文件和 Shell | 文件对象/描述符、文件系统调用、exec、用户 Shell | [已实现并在 QEMU 验证](../lab9/README.md) |
 
 ## 2. 分成三个建设阶段
 

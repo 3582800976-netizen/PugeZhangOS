@@ -1,0 +1,9 @@
+test_1-cpu1: PASS
+test_1-cpu2: PASS
+test_2-cpu2: PASS
+test_3-cpu2: PASS
+test_4-cpu2: PASS
+test_extra_io-cpu2: PASS
+shell-cpu2: PASS
+shell-remount-cpu2: PASS
+summary failures=0

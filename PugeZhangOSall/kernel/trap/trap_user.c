@@ -68,6 +68,8 @@ void trap_user_return()
     w_sepc(p->tf->user_to_kern_epc);
     uint64 user_satp = MAKE_SATP(p->pgtbl);
     uint64 entry = TRAMPOLINE + ((uint64)user_return - (uint64)trampoline);
+    // A process and its newly loaded code may resume on a different hart.
+    asm volatile("fence.i" ::: "memory");
     ((void (*)(uint64, uint64))entry)(TRAPFRAME, user_satp);
     panic("trap_user_return: returned from trampoline");
 }

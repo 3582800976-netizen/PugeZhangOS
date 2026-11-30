@@ -1,8 +1,8 @@
 # PugeZhangOS 完整框架与当前进度
 
-本文以仓库现有源码为准，说明项目目录、Lab 1～8 的课程框架、内核模块的职责、各部分怎样协作，以及实际测试和未完成的工作。课程原件和各阶段来源见[课程框架记录](COURSE_FRAMEWORK.md)。
+本文以仓库现有源码为准，说明项目目录、Lab 1～9 的课程框架、内核模块的职责、各部分怎样协作，以及实际测试和未完成的工作。课程原件和各阶段来源见[课程框架记录](COURSE_FRAMEWORK.md)。
 
-**当前状态：** Lab 1～8 的 `course/` 中已填写课程框架，并有 QEMU 构建和场景测试记录。Lab 8 在 Lab 7 的磁盘基础上加入 inode、目录项和路径。VisionFive 2 的平台适配、实板启动和完整课程验收仍待完成。代码、测试和部分文档有 Agent 参与。
+**当前状态：** Lab 1～9 的 `course/` 中已填写课程框架，并有 QEMU 构建和场景测试记录。Lab 9 在 Lab 8 的文件组织基础上接入文件接口、ELF 和 Shell。VisionFive 2 的平台适配、实板启动和完整课程验收仍待完成。代码、测试和部分文档有 Agent 参与。
 
 ## 一、整个项目的目录
 
@@ -26,12 +26,12 @@ PugeZhang/
 │   └── docs/                 课程资料与验证记录
 ├── lab7/                     磁盘、镜像、缓存、位图及其测试
 ├── lab8/                     文件组织、目录项、绝对路径及其测试
-├── lab9/                     后续实验规划，课程分支已发布
+├── lab9/                     文件接口、设备、ELF 与 Shell
 ├── scripts/                  辅助构建和检查脚本
 └── extras/host-shell/        早期宿主 Linux 上的 Shell 练习
 ```
 
-**课程实验请进入对应的 `labN/course/`。** Lab 1～8 分别保存该阶段的源码快照。实际构建使用各阶段自身的源码。早期自建版本中的 `pgos>`、目录和测试，与老师框架分开记录。下文先说明 Lab 6 的通用内核模块，再说明 Lab 7 和 Lab 8 的存储路径。
+**课程实验请进入对应的 `labN/course/`。** Lab 1～9 分别保存该阶段的源码快照。实际构建使用各阶段自身的源码。早期自建版本中的 `pgos>`、目录和测试，与老师框架分开记录。下文先说明 Lab 6 的通用内核模块，再说明 Lab 7～9 的存储与用户程序路径。
 
 ## 二、系统的层次和整体关系
 
@@ -234,7 +234,7 @@ Lab 6 的编号由 [syscall_num.h](../lab6/course/src/user/syscall_num.h) 定义
 | Lab 6 | 多进程、调度、锁、等待和睡眠；17 个已记录 QEMU 场景通过 | 并发时序和压力测试不穷尽，实板和部分规格仍未完成。[记录](../lab6/docs/evidence/course-2026-11-05/README.md) |
 | Lab 7 | 宿主镜像、VirtIO、块缓存、超级块与位图；老师的三组场景已在 QEMU 验证 | SDIO 实板验证与更高层文件系统待做。[记录](../lab7/README.md) |
 | Lab 8 | 初始根目录、inode、目录项和路径；四组老师场景已在 QEMU 验证 | 用户文件接口、掉电一致性和实板测试待做。[记录](../lab8/README.md) |
-| Lab 9 | 当前项目内保留规划，老师分支已发布 | 文件描述符、程序加载和 Shell 待做。 |
+| Lab 9 | 文件描述符、设备、22 个系统调用、静态 RV64 ELF 加载与基本 Shell；四个老师程序通过 | 动态加载、掉电恢复和实板验证仍待后续。[记录](../lab9/README.md) |
 
 其他待办：
 
@@ -260,6 +260,7 @@ make -C lab5/course run
 make -C lab6/course run
 make -C lab7/course run
 make -C lab8/course run
+make -C lab9/course run
 ```
 
 每行对应一个独立实验，运行时选择其中一行。Lab 6 可附加 `CPUNUM=1` 或 `CPUNUM=2`。退出 QEMU：按住 `Ctrl` 再按 `A`，全部松开，然后按 `X`。实际运行结果与检查脚本见上表中的各阶段记录。
@@ -273,6 +274,10 @@ Lab 7 的 [Makefile](../lab7/course/Makefile) 把宿主 `mkfs` 生成的 `disk.i
 ## 十、Lab 8 的名称与文件内容
 
 Lab 8 从根目录开始解析绝对路径。目录项给出下一层名称对应的 inode 编号。文件 inode 记录长度及块索引，读写时先把文件内的字节位置换算成块，再使用 Lab 7 的缓存和磁盘驱动。默认镜像 `lab8-disk.img` 预置两个文件，在 QEMU 中可用重启后的同盘读取检验持久化。[Lab 8 指南](../lab8/README.md)
+
+## 十一、Lab 9 的用户文件与程序执行
+
+Lab 9 的 `mkfs` 把 Shell 和课程程序写入磁盘。内核读出根目录并建立设备文件，首个用户进程通过 `fork` 和 `exec` 启动 Shell。每个进程持有工作目录和文件描述符表。复制的描述符可以共享一个文件对象的读写位置。`exec` 校验 ELF 后准备新的页表和参数栈，成功时才替换旧映像，同时保留进程的文件描述符和工作目录。[Lab 9 指南](../lab9/README.md)
 
 Lab 5、6 的用户程序链接布局可运行 `python3 scripts/check-course-user-layout.py` 检查。脚本会自动寻找支持的 RISC-V assembler 和 linker，也可以通过 `TOOLPREFIX` 指定前缀；检查记录见[工具链维护记录](evidence/toolchain-2026-11-09/README.md)。
 

@@ -7,6 +7,18 @@ static uint8 allocated[(MAX_MANAGED_PAGES + 7) / 8];
 extern uint64 boot_dtb;
 static uint64 dtb_begin, dtb_end;
 
+void pmem_stat(uint32 *free_pages_in_kernel, uint32 *free_pages_in_user)
+{
+    spinlock_acquire(&kern_region.lk);
+    spinlock_acquire(&user_region.lk);
+    if (free_pages_in_kernel != NULL)
+        *free_pages_in_kernel = kern_region.allocable;
+    if (free_pages_in_user != NULL)
+        *free_pages_in_user = user_region.allocable;
+    spinlock_release(&user_region.lk);
+    spinlock_release(&kern_region.lk);
+}
+
 static uint32 page_index(uint64 page)
 {
     return (uint32)((page - kern_region.begin) / PGSIZE);

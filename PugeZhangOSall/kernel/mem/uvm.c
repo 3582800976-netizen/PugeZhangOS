@@ -393,17 +393,17 @@ int uvm_munmap(uint64 begin, uint32 npages)
 /*------------------part-3: 用户空间heap和stack管理相关------------------*/
 
 // 用户堆空间增加, 返回新的堆顶地址 (注意栈顶最大值限制)
-uint64 uvm_heap_grow(pgtbl_t pgtbl, uint64 cur_heap_top, uint32 len)
+uint64 uvm_heap_grow(pgtbl_t pgtbl, uint64 cur_heap_top, uint32 len, int perm)
 {
     const uint64 heap_base = USER_BASE + PGSIZE;
     if (pgtbl == NULL || cur_heap_top < heap_base || cur_heap_top > MMAP_BEGIN ||
-        (uint64)len > MMAP_BEGIN - cur_heap_top) return 0;
+        (uint64)len > MMAP_BEGIN - cur_heap_top || !uvm_valid_perm(perm) || !(perm & PTE_U)) return 0;
     uint64 end = cur_heap_top + len;
     uint64 first = (cur_heap_top + PGSIZE - 1) & ~((uint64)PGSIZE - 1);
     uint64 limit = (end + PGSIZE - 1) & ~((uint64)PGSIZE - 1);
     struct uvm_tx tx = {pgtbl, NULL};
     for (uint64 va = first; va < limit; va += PGSIZE) {
-        if (uvm_tx_map_page(&tx, va, PTE_U | PTE_R | PTE_W, NULL) < 0) {
+        if (uvm_tx_map_page(&tx, va, perm, NULL) < 0) {
             uvm_tx_finish(&tx, true);
             return 0;
         }
@@ -484,10 +484,12 @@ void uvm_destroy_pgtbl(pgtbl_t pgtbl)
         destroy_pgtbl(pgtbl, 3);
 }
 
-static int uvm_copy_range(struct uvm_tx *tx, pgtbl_t old, uint64 begin, uint64 end)
+static int uvm_copy_range(struct uvm_tx *tx, pgtbl_t old, uint64 begin, uint64 end, bool sparse)
 {
     for (uint64 va = begin; va < end; va += PGSIZE) {
         pte_t *slot = vm_getpte(old, va, false);
+        if (sparse && (slot == NULL || !(*slot & PTE_V)))
+            continue;
         if (slot == NULL || (*slot & (PTE_V | PTE_U)) != (PTE_V | PTE_U) ||
             PTE_CHECK(*slot)) return -1;
         int perm = (int)(*slot & (PTE_R | PTE_W | PTE_X | PTE_U));
@@ -499,12 +501,13 @@ static int uvm_copy_range(struct uvm_tx *tx, pgtbl_t old, uint64 begin, uint64 e
 }
 
 // 拷贝用户数据页，不复制借用的 trapframe 和 trampoline。
-int uvm_copy_pgtbl(pgtbl_t old, pgtbl_t new, uint64 heap_top,
+int uvm_copy_pgtbl(pgtbl_t old, pgtbl_t new, uint64 heap_floor, uint64 heap_top,
                    uint64 ustack_npage, mmap_region_t *mmap)
 {
     const uint64 heap_base = USER_BASE + PGSIZE;
     const uint64 max_stack = (TRAPFRAME - MMAP_END) / PGSIZE;
-    if (old == NULL || new == NULL || old == new || heap_top < heap_base ||
+    if (old == NULL || new == NULL || old == new || heap_floor < heap_base ||
+        heap_floor > heap_top || (heap_floor & (PGSIZE - 1)) ||
         heap_top > MMAP_BEGIN || ustack_npage == 0 || ustack_npage > max_stack)
         return -1;
 
@@ -522,14 +525,15 @@ int uvm_copy_pgtbl(pgtbl_t old, pgtbl_t new, uint64 heap_top,
 
     struct uvm_tx tx = {new, NULL};
     uint64 heap_end = (heap_top + PGSIZE - 1) & ~((uint64)PGSIZE - 1);
-    if (uvm_copy_range(&tx, old, USER_BASE, heap_end) < 0)
+    if (uvm_copy_range(&tx, old, USER_BASE, heap_floor, true) < 0 ||
+        uvm_copy_range(&tx, old, heap_floor, heap_end, false) < 0)
         goto failed;
     for (mmap_region_t *region = mmap; region != NULL; region = region->next) {
         uint64 end = region->begin + (uint64)region->npages * PGSIZE;
-        if (uvm_copy_range(&tx, old, region->begin, end) < 0)
+        if (uvm_copy_range(&tx, old, region->begin, end, false) < 0)
             goto failed;
     }
-    if (uvm_copy_range(&tx, old, TRAPFRAME - ustack_npage * PGSIZE, TRAPFRAME) < 0)
+    if (uvm_copy_range(&tx, old, TRAPFRAME - ustack_npage * PGSIZE, TRAPFRAME, false) < 0)
         goto failed;
     uvm_tx_finish(&tx, false);
     return 0;

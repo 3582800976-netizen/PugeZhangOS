@@ -27,7 +27,7 @@ CPUNUM ?= 2
 ifeq ($(PLATFORM),qemu)
 ifneq ($(CPUNUM),1)
 ifneq ($(CPUNUM),2)
-$(error CPUNUM must be 1 or 2 for Lab 8 QEMU)
+$(error CPUNUM must be 1 or 2 for Lab 9 QEMU)
 endif
 endif
 CFLAGS += -DNCPU=$(CPUNUM)
@@ -44,10 +44,12 @@ endif
 KernelPath = kernel
 UserPath = user
 USER_SOURCE ?= $(UserPath)/initcode.c
+INIT_PROGRAM ?= shell
 # 内核链接脚本
 KERNEL_LD  = $(TARGET)/kernel/kernel.ld
 # 用户程序链接脚本 (用户程序从USER_BASE = 0x1000开始执行)
 USER_LD    = linker/user.ld
+USER_TEST_LD = linker/user_test.ld
 # 定义内核目标文件路径
 ELFKernel = $(TARGET)/kernel/kernel-$(PLATFORM).elf
 NakedKernel = $(TARGET)/kernel/kernel-$(PLATFORM).bin
@@ -64,11 +66,18 @@ KernelSourceFile += $(wildcard $(KernelPath)/*/*.c) $(wildcard $(KernelPath)/*/*
 KernelOBJ = $(patsubst $(KernelPath)/%.S, $(TARGET)/kernel/%.o, $(filter %.S, $(KernelSourceFile)))
 KernelOBJ += $(patsubst $(KernelPath)/%.c, $(TARGET)/kernel/%.o, $(filter %.c, $(KernelSourceFile)))
 UserOBJ = $(TARGET)/user/initcode.o
+UserAppSource = $(wildcard $(UserPath)/test_[1-4].c $(UserPath)/test_extra*.c $(UserPath)/shell.c)
+UserAppNames = $(notdir $(basename $(UserAppSource)))
+UserAppOBJ = $(addprefix $(TARGET)/user/,$(addsuffix .o,$(UserAppNames)))
+UserAppELF = $(UserAppOBJ:.o=.elf)
+UserSeedNames = $(filter-out test_extra%,$(UserAppNames)) $(filter test_extra%,$(INIT_PROGRAM))
+UserSeedELF = $(addprefix $(TARGET)/user/,$(addsuffix .elf,$(UserSeedNames)))
+UserLibOBJ = $(TARGET)/user/help.o $(TARGET)/user/syscall.o
 
 # 磁盘映像由宿主工具格式化，存在时继续使用原映像。
 HOSTCC ?= cc
 MKFS = $(TARGET)/mkfs
-DISKIMG ?= $(TARGET)/lab8-disk.img
+DISKIMG ?= $(TARGET)/lab9-disk.img
 
 # QEMU模拟器配置
 QEMU     = qemu-system-riscv64  # 指定QEMU程序
@@ -85,14 +94,14 @@ QEMUGDB = -gdb tcp:127.0.0.1:$(GDBPORT)
 # 引入编译器生成的依赖文件(.d)
 # CFLAGS中的-MD会为每个.o生成同名的.d文件, 里面记录了该目标文件依赖的所有头文件
 # 不引入它们的话, 修改头文件(例如timer/type.h中的INTERVAL)不会触发重新编译
--include $(KernelOBJ:.o=.d)
+-include $(KernelOBJ:.o=.d) $(UserAppOBJ:.o=.d) $(UserLibOBJ:.o=.d)
 # 切换用户程序时跳过前一个程序的依赖清单。
 ifeq ($(shell cat "$(TARGET)/user/.source" 2>/dev/null),$(USER_SOURCE))
 -include $(UserOBJ:.o=.d)
 endif
 
 # 运行目标：先构建再启动QEMU
-.PHONY: build run debug disk clean
+.PHONY: build run debug disk user-programs clean
 ifeq ($(PLATFORM),qemu)
 run: build disk
 	$(QEMU) $(QEMUOPTS)
@@ -109,9 +118,11 @@ endif
 $(MKFS): tools/mkfs/mkfs.c tools/mkfs/mkfs.h | $(TARGET)
 	$(HOSTCC) -std=c11 -O2 -Wall -Wextra -Werror -o $@ $<
 
-disk: $(MKFS)
+user-programs: $(UserAppELF)
+
+disk: $(MKFS) $(UserSeedELF)
 	@if [ ! -f "$(DISKIMG)" ]; then \
-		mkdir -p "$(dir $(DISKIMG))" && "$(MKFS)" "$(DISKIMG)"; \
+		mkdir -p "$(dir $(DISKIMG))" && "$(MKFS)" "$(DISKIMG)" $(UserSeedELF); \
 	fi
 
 # 构建目标：创建输出目录并编译内核
@@ -138,10 +149,10 @@ $(TARGET):
 .PHONY: FORCE_BUILD_CONFIG
 FORCE_BUILD_CONFIG:
 $(TARGET)/.build-config: FORCE_BUILD_CONFIG | $(TARGET)
-	@printf '%s\n' '$(CPUNUM)' '$(CACHE_BUFFERS)' '$(USER_SOURCE)' '$(TOOLPREFIX)' | cmp -s - "$@" || \
-		printf '%s\n' '$(CPUNUM)' '$(CACHE_BUFFERS)' '$(USER_SOURCE)' '$(TOOLPREFIX)' > "$@"
+	@printf '%s\n' '$(CPUNUM)' '$(CACHE_BUFFERS)' '$(USER_SOURCE)' '$(TOOLPREFIX)' '$(INIT_PROGRAM)' | cmp -s - "$@" || \
+		printf '%s\n' '$(CPUNUM)' '$(CACHE_BUFFERS)' '$(USER_SOURCE)' '$(TOOLPREFIX)' '$(INIT_PROGRAM)' > "$@"
 
-$(KernelOBJ) $(UserOBJ): $(TARGET)/.build-config
+$(KernelOBJ) $(UserOBJ) $(UserAppOBJ) $(UserLibOBJ): $(TARGET)/.build-config
 
 # 编译规则：将汇编文件(.S)编译为目标文件(.o)
 $(TARGET)/kernel/%.o: $(KernelPath)/%.S | $(TARGET)
@@ -153,8 +164,14 @@ $(TARGET)/kernel/%.o: $(KernelPath)/%.c | $(TARGET)
 
 # 编译用户态程序
 $(UserOBJ): $(USER_SOURCE) | $(TARGET)
-	$(CC) $(CFLAGS) -I$(UserPath) -c -o $@ $(USER_SOURCE)
+	$(CC) $(CFLAGS) -I$(UserPath) '-DINIT_PROGRAM="$(INIT_PROGRAM)"' -c -o $@ $(USER_SOURCE)
 	@printf '%s\n' '$(USER_SOURCE)' > "$(TARGET)/user/.source"
+
+$(TARGET)/user/%.o: $(UserPath)/%.c | $(TARGET)
+	$(CC) $(CFLAGS) -I$(UserPath) -c -o $@ $<
+
+$(UserAppELF): $(TARGET)/user/%.elf: $(TARGET)/user/%.o $(UserLibOBJ) $(USER_TEST_LD)
+	$(LD) $(LDFLAGS) -s -static -T $(USER_TEST_LD) $< $(UserLibOBJ) -o $@
 
 # 链接生成用户程序ELF (main位于USER_BASE, 由user.ld保证)
 $(ELFUser): $(UserOBJ) $(USER_LD)

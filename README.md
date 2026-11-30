@@ -6,7 +6,7 @@
 
 这是 ECNU OSLab 课程项目。我们在老师提供的 RISC-V 实验框架中逐步填写内核，借鉴 xv6 的原理，并用 QEMU 检查实际行为。课程原件见 [Gitee 课程仓库](https://gitee.com/christinaaa/ecnu-oslab-2026-task)，各阶段框架来源见[课程框架记录](docs/COURSE_FRAMEWORK.md)。
 
-**目前的状态：** Lab 1～8 的 `course/` 已有实现和 QEMU 测试记录。Lab 8 新增了 inode、目录项和绝对路径查找，详见 [Lab 8 的运行与验证](lab8/README.md)。VisionFive 2 平台适配、完整课程交付、实验继承分支及部分规格说明仍有待完成。代码和测试有 Agent 参与，需要如实说明。
+**目前的状态：** Lab 1～9 的 `course/` 已有实现和 QEMU 测试记录。Lab 9 接入文件描述符、设备、静态 RV64 ELF 和基本 Shell。VisionFive 2 平台适配、完整课程交付、实验继承分支及部分规格说明仍有待完成。代码和测试有 Agent 参与，需要如实说明。[Lab 9 的运行与验证](lab9/README.md)
 
 ## 整体架构
 
@@ -39,14 +39,13 @@ PugeZhang/
 ├── README.md           项目入口和整体架构
 ├── docs/               课程来源、路线和说明
 ├── lab0/               工具、xv6 和开发板资料
-├── lab1/ ... lab8/     每个阶段各自独立
+├── lab1/ ... lab9/     每个阶段各自独立
 │   ├── course/         老师该阶段的指导书、框架和我们填写的源码
 │   │   ├── src/kernel/ 内核代码（模块随阶段增加）
 │   │   ├── src/user/   用户程序（后期阶段）
 │   │   └── spec/       课程规格（部分阶段）
 │   ├── docs/evidence/  实际运行记录和可复现检查
 │   └── README.md       本阶段说明；其中旧内容也保留作参考
-├── lab9/              后续阶段规划，课程分支已发布
 └── scripts/            项目辅助脚本
 ```
 
@@ -60,6 +59,7 @@ PugeZhang/
 | Lab 6 | 创建进程、调度、锁、等待和退出 | [框架](lab6/course/README.md) · [测试记录](lab6/docs/evidence/course-2026-11-05/README.md) |
 | Lab 7 | 磁盘块读写、缓冲缓存、位图分配 | [老师的指导书](lab7/course/README.md) · [实现和验证](lab7/README.md) |
 | Lab 8 | inode、目录项和绝对路径 | [老师的指导书](lab8/course/README.md) · [实现和验证](lab8/README.md) |
+| Lab 9 | 文件、设备、ELF 和 Shell | [老师的指导书](lab9/course/README.md) · [实现和验证](lab9/README.md) |
 
 **看代码时先进入对应的 `labN/course/`。** 每个 `course/` 是老师该实验分支的独立快照，运行时不会自动引用其他 Lab 的源码。此前我们自己做的 Lab 1～5 保留在 `labN/` 其他位置，用于学习对照；它们的 `pgos>` 和测试结果不等同于课程框架的结果。
 
@@ -98,6 +98,10 @@ CPU 启动后，需要有入口、栈，以及能看见结果的输出。主要�
 ### Lab 8：从路径找到文件内容
 
 目录项将名称映射到 inode 编号。inode 保存文件大小，并把文件中的位置映射到磁盘块。路径查找从根目录开始逐项查找，测试覆盖多层路径、直接和两级间接索引，以及重启后读回。用 `make -C lab8/course run` 启动。[Lab 8 运行与验证](lab8/README.md)
+
+### Lab 9：让用户程序读写文件并运行其他程序
+
+用户程序用文件描述符访问普通文件、目录和设备。`exec` 将磁盘中的课程 ELF 装入进程，Shell 用 `fork`、`exec` 和 `wait` 启动它。用 `make -C lab9/course run` 启动，见到 `pgos$` 即可输入 `help` 或 `ls /`。[Lab 9 运行与验证](lab9/README.md)
 
 ### 代码怎么一层层连接
 

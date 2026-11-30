@@ -93,7 +93,6 @@ typedef struct disk {
 #define SECTOR_SIZE 512              // SD卡的扇区大小
 #define N_BUFFER_TEST 8              // 测试时的N_BUFFER取值
 #ifndef N_BUFFER
-// 大文件顺序读写会复用缓存，避免占满内核物理页池。
 #define N_BUFFER 128
 #endif
 #define BLOCK_NUM_UNUSED 0xFFFFFFFF  // 未使用的Buffer需要将block_num设为这个值
@@ -103,14 +102,13 @@ typedef struct buffer {
     /*
         锁的说明:
         1. block_num和ref由全局的自旋锁lk_buf_cache保护
-        2. ref > 0 时，valid 由睡眠锁保护，data 在引用期间保持不变。
-        3. 自旋锁保护空闲条目的数据页，disk 由设备驱动在 I/O 期间同步。
+        2. data和disk由内部的睡眠锁slk保护
     */
     uint32 block_num;                // buffer对应的磁盘内block序号 
     uint32 ref;                      // 引用数 (该buffer被get的次数)
     sleeplock_t slk;                 // 睡眠锁
     uint8* data;                     // block数据(大小为BLOCK_SIZE)
-    bool valid;                      // data 是否已经读出 block_num 对应的内容
+    bool valid;                      // 数据页是否包含对应磁盘块
     bool disk;                       // 在virtio.c中使用
 } buffer_t;
 
@@ -144,13 +142,19 @@ typedef struct super_block {
 } super_block_t;
 
 /* type的可能取值 */
-#define INODE_TYPE_DATA      0               // inode管理无结构的流式数据
-#define INODE_TYPE_DIR       1               // inode管理结构化的目录数据
-#define INODE_TYPE_DIVICE    2               // inode对应虚拟设备(不管理数据)
+#define INODE_TYPE_DATA       0              // inode管理无结构的流式数据
+#define INODE_TYPE_DIR        1              // inode管理结构化的目录数据
+#define INODE_TYPE_DIVICE     2              // inode对应虚拟设备(不管理数据)
 
-/* major和minor的默认取值(代表磁盘设备) */
-#define INODE_MAJOR_DEFAULT   1              // 默认的主设备号
-#define INODE_MINOR_DEFAULT   1              // 默认的次设备号
+/* major和minor的可能取值 */
+#define INODE_MAJOR_DEFAULT   1              // 默认的主设备号 (不属于设备文件)
+#define INODE_MAJOR_STDIN     2              // 常规设备文件 (/dev/stdin, 可读)
+#define INODE_MAJOR_STDOUT    3              // 常规设备文件 (/dev/stdout, 可写)
+#define INODE_MAJOR_STDERR    4              // 参观设备文件 (/dev/stderr, 可写)
+#define INODE_MAJOR_ZERO      5              // 特殊设备文件 (/dev/zero, 可读)
+#define INODE_MAJOR_NULL      6              // 特殊设备文件 (/dev/null, 可读可写)
+#define INODE_MAJOR_GPT0      7              // 特殊设备文件 (/dev/gpt0, 可写)
+#define INODE_MINOR_DEFAULT   1              // 默认的次设备号 (所有文件都使用它)
 
 /* index字段相关 */
 #define INODE_INDEX_1        (10)                 // 直接映射 (10个格子)
@@ -194,7 +198,6 @@ typedef struct dentry {
     unsigned int inode_num;           // 索引节点序号
 } dentry_t;
 
-
 /* 辅助计算 */
 #define BIT_PER_BYTE 8
 #define BIT_PER_BLOCK (BLOCK_SIZE * BIT_PER_BYTE)
@@ -202,6 +205,41 @@ typedef struct dentry {
 #define DENTRY_PER_BLOCK  (BLOCK_SIZE / sizeof(dentry_t))
 #define COUNT_BLOCKS(ele_num, ele_per_block)  (((ele_num) + (ele_per_block) - 1) / (ele_per_block))
 
+
+#define FILE_OPEN_CREATE 0x01  // 打开文件时, 若文件不存在则创建新的
+#define FILE_OPEN_READ   0x02  // 打开文件时, 要求文件可读
+#define FILE_OPEN_WRITE  0x04  // 打开文件时, 要求文件可写
+
+#define FILE_LSEEK_SET   0     // file->offset = lseek_offset
+#define FILE_LSEEK_ADD   1     // file->offset += lseek_offset
+#define FILE_LSEEK_SUB   2     // file->offset -= lseek_offset
+
+typedef struct file {
+    inode_t *ip;        // 对应的inode
+    bool readable;      // 是否可读
+    bool writbale;      // 是否可写
+    uint32 offset;      // 读/写指针的偏移量
+    uint32 ref;         // 引用数 (lk_file_table保护)
+    sleeplock_t lock;   // 复制文件描述符后的共享读写位置
+} file_t;
+
+#define N_FILE 128      // file_table中file的数量
+
+typedef struct file_stat {
+    uint16 type;        // inode_disk->type
+    uint16 nlink;       // inode_disk->nlink
+    uint32 size;        // inode_disk->size
+    uint32 inode_num;   // inode->inode_num
+    uint32 offset;      // file->offset
+} file_stat_t;
+
+typedef struct device {
+    char name[MAXLEN_FILENAME];                                 // 设备名称
+    uint32 (*read)(uint32 len, uint64 dst, bool is_user_dst);   // 设备读操作函数
+    uint32 (*write)(uint32 len, uint64 src, bool is_user_src);  // 设备写操作函数
+} device_t;
+
+#define N_DEVICE 16     // device_table中device的数量
 
 /*----------------------关于SD卡(SDIO)----------------------*/
 
