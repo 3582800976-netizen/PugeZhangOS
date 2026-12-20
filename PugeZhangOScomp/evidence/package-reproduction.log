@@ -1,0 +1,141 @@
+make --no-print-directory PLATFORM=qemu PROFILE=course STORAGE=ram \
+        USER_SOURCE=user/initcode.c INIT_PROGRAM=shell run
+riscv64-linux-gnu-gcc -E -P -x c  linker/kernel.ld -o target/qemu-ram/kernel/kernel.ld
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/boot/entry.o kernel/boot/entry.S
+cc -std=c11 -O2 -Wall -Wextra -Werror -DN_DATA_BLOCK=512 -DN_INODE=256 -o target/qemu-ram/mkfs tools/mkfs/mkfs.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/test_1.o user/test_1.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/help.o user/help.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/syscall.o user/syscall.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/test_2.o user/test_2.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/test_3.o user/test_3.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/test_4.o user/test_4.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/shell.o user/shell.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/diag.o user/diag.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser -c -o target/qemu-ram/user/memview.o user/memview.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/proc/swtch.o kernel/proc/swtch.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/trampoline.o kernel/trap/trampoline.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/trap.o kernel/trap/trap.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/main.o kernel/main.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/arch/sbi.o kernel/arch/sbi.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/boot/start.o kernel/boot/start.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/bitmap.o kernel/fs/bitmap.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/buf.o kernel/fs/buf.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/dentry.o kernel/fs/dentry.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/device.o kernel/fs/device.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/fs.o kernel/fs/fs.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/inode.o kernel/fs/inode.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/fs/ramdisk.o kernel/fs/ramdisk.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lib/console.o kernel/lib/console.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lib/cpu.o kernel/lib/cpu.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lib/print.o kernel/lib/print.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lib/uart.o kernel/lib/uart.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lib/utils.o kernel/lib/utils.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lock/sleeplock.o kernel/lock/sleeplock.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/lock/spinlock.o kernel/lock/spinlock.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/mem/kvm.o kernel/mem/kvm.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/mem/mmap.o kernel/mem/mmap.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/mem/pmem.o kernel/mem/pmem.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/mem/uvm.o kernel/mem/uvm.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/proc/exec.o kernel/proc/exec.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -Iuser '-DINIT_PROGRAM="shell"' -c -o target/qemu-ram/user/initcode.o user/initcode.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/syscall/linux.o kernel/syscall/linux.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/syscall/syscall.o kernel/syscall/syscall.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/syscall/sysfunc.o kernel/syscall/sysfunc.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/plic.o kernel/trap/plic.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/timer.o kernel/trap/timer.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/trap_kernel.o kernel/trap/trap_kernel.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/trap/trap_user.o kernel/trap/trap_user.c
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/test_1.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/test_1.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/test_2.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/test_2.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/test_3.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/test_3.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/test_4.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/test_4.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/shell.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/shell.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/diag.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/diag.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu-ram/user/memview.o target/qemu-ram/user/help.o target/qemu-ram/user/syscall.o -o target/qemu-ram/user/memview.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -T linker/user.ld target/qemu-ram/user/initcode.o -o target/qemu-ram/user/initcode.elf
+riscv64-linux-gnu-objcopy -O binary target/qemu-ram/user/initcode.elf target/qemu-ram/user/initcode.bin
+xxd -i -n target_user_initcode target/qemu-ram/user/initcode.bin > target/qemu-ram/user/initcode.h
+created target/qemu-ram/ramdisk.img.tmp.K3YjX2/ramdisk.img (519 blocks of 4096 bytes) with 7 Lab 9 programs
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK -c -o target/qemu-ram/kernel/proc/proc.o kernel/proc/proc.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=2 -Itarget/qemu-ram/user -DRAM_DISK '-DRAM_DISK_IMAGE="target/qemu-ram/ramdisk.img"' -c -o target/qemu-ram/kernel/fs/ram_image.o kernel/fs/ram_image.S
+riscv64-linux-gnu-ld -z max-page-size=4096 -T target/qemu-ram/kernel/kernel.ld  target/qemu-ram/kernel/boot/entry.o  target/qemu-ram/kernel/fs/ram_image.o  target/qemu-ram/kernel/proc/swtch.o  target/qemu-ram/kernel/trap/trampoline.o  target/qemu-ram/kernel/trap/trap.o  target/qemu-ram/kernel/main.o  target/qemu-ram/kernel/arch/sbi.o  target/qemu-ram/kernel/boot/start.o  target/qemu-ram/kernel/fs/bitmap.o  target/qemu-ram/kernel/fs/buf.o  target/qemu-ram/kernel/fs/dentry.o  target/qemu-ram/kernel/fs/device.o  target/qemu-ram/kernel/fs/fs.o  target/qemu-ram/kernel/fs/inode.o  target/qemu-ram/kernel/fs/ramdisk.o  target/qemu-ram/kernel/lib/console.o  target/qemu-ram/kernel/lib/cpu.o  target/qemu-ram/kernel/lib/print.o  target/qemu-ram/kernel/lib/uart.o  target/qemu-ram/kernel/lib/utils.o  target/qemu-ram/kernel/lock/sleeplock.o  target/qemu-ram/kernel/lock/spinlock.o  target/qemu-ram/kernel/mem/kvm.o  target/qemu-ram/kernel/mem/mmap.o  target/qemu-ram/kernel/mem/pmem.o  target/qemu-ram/kernel/mem/uvm.o  target/qemu-ram/kernel/proc/exec.o  target/qemu-ram/kernel/proc/proc.o  target/qemu-ram/kernel/syscall/linux.o  target/qemu-ram/kernel/syscall/syscall.o  target/qemu-ram/kernel/syscall/sysfunc.o  target/qemu-ram/kernel/trap/plic.o  target/qemu-ram/kernel/trap/timer.o  target/qemu-ram/kernel/trap/trap_kernel.o  target/qemu-ram/kernel/trap/trap_user.o -o target/qemu-ram/kernel/kernel-qemu.elf
+qemu-system-riscv64   -machine virt -bios default -kernel target/qemu-ram/kernel/kernel-qemu.elf   -m 130M -smp 2 -nographic  
+
+OpenSBI v0.7
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 128 KB
+Runtime SBI Version    : 0.2
+
+MIDELEG : 0x0000000000000222
+MEDELEG : 0x000000000000b109
+PMP0    : 0x0000000080000000-0x000000008001ffff (A)
+PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+cpu 0 is booting with OpenSBI!
+cpu 1 is booting with OpenSBI!
+
+disk layout information:
+1. super block:  block[0]
+2. inode bitmap: block[1 - 1]
+3. inode region: block[2 - 5]
+4. data bitmap:  block[6 - 6]
+5. data region:  block[7 - 518]
+block size = 4096 Byte, total size = 2 MB, total inode = 256
+
+[lab9] filesystem ready
+pgos$ diag
+[diag] Try an unknown call with and without a fallback, then real dup.
+[syscall] unsupported pid=4 nr=0x000000007fffffff pc=0x000000000000103a
+[diag] write fd=1 -> X
+[diag] fallback pid=4 exit=0
+[syscall] unsupported pid=5 nr=0x000000007fffffff pc=0x000000000000103a
+[diag] required pid=5 exit=1
+[diag] write fd=3 -> X
+[diag] dup pid=6 exit=0
+[diag] PASS
+pgos$ memview
+[memview] 16 virtual pages, 4 KiB each. # mapped, . free, NO = no fit
+[first] start  ......##...#####  free=9 gaps=2 largest=6
+[first] +3 OK   ###...##...#####  free=6 gaps=2 largest=3
+[first] +5 NO   ###...##...#####  free=6 gaps=2 largest=3
+[best] start  ......##...#####  free=9 gaps=2 largest=6
+[best] +3 OK   ......##########  free=6 gaps=1 largest=6
+[best] +5 OK   #####.##########  free=1 gaps=1 largest=1
+[memview] PASS
+pgos$ memview 2 4 3
+[memview] 16 virtual pages, 4 KiB each. # mapped, . free, NO = no fit
+[first] start  ......##...#####  free=9 gaps=2 largest=6
+[first] +2 OK   ##....##...#####  free=7 gaps=2 largest=4
+[first] +4 OK   ########...#####  free=3 gaps=1 largest=3
+[first] +3 OK   ################  free=0 gaps=0 largest=0
+[best] start  ......##...#####  free=9 gaps=2 largest=6
+[best] +2 OK   ......####.#####  free=7 gaps=2 largest=6
+[best] +4 OK   ####..####.#####  free=3 gaps=2 largest=2
+[best] +3 NO   ####..####.#####  free=3 gaps=2 largest=2
+[memview] PASS
+pgos$ memview 17
+ERROR: usage: memview [pages ...] (1-16 each)
+pgos$ memview
+[memview] 16 virtual pages, 4 KiB each. # mapped, . free, NO = no fit
+[first] start  ......##...#####  free=9 gaps=2 largest=6
+[first] +3 OK   ###...##...#####  free=6 gaps=2 largest=3
+[first] +5 NO   ###...##...#####  free=6 gaps=2 largest=3
+[best] start  ......##...#####  free=9 gaps=2 largest=6
+[best] +3 OK   ......##########  free=6 gaps=1 largest=6
+[best] +5 OK   #####.##########  free=1 gaps=1 largest=1
+[memview] PASS
+pgos$ exit
+[lab9] init child exit=0
+qemu-system-riscv64: terminating on signal 15 from pid 4 (python3)
+make: *** [Makefile:258: demo] Terminated

@@ -139,3 +139,10 @@ Lab 4 的用户页按 RXU 映射；Lab 5、6 目前将用户程序代码放在�
 - 按课程要求整理实验继承分支；当前目录分阶段不等于已经满足分支要求。
 - VisionFive 2 需要单独适配启动、内存和设备，并记录真实启动结果。此前写入 microSD 的 Ubuntu 镜像用于开发板环境，**不是我们的内核**。
 - 学习时建议依次看 Lab 4 的用户态切换、Lab 5 的用户内存，再看 Lab 6 的 `fork`、调度与 `wait`；详细文件和运行记录在各阶段链接里。
+
+
+## 比赛版与开发板验证
+
+[PugeZhangOScomp](PugeZhangOScomp/README.md) 为华东区域赛工程初稿，包含源码、自动检查、讲稿和真实运行证据。已完成 VisionFive 2 卡上默认启动、当前设备树的完整冷启动、Linux 回退及主要演示复测。
+
+[实机操作与恢复说明](PugeZhangOScomp/docs/BOARD_RUN.md) 包含配置备份和恢复方法。[完整冷启动记录](PugeZhangOScomp/evidence/board/cold-boot-current-dtb-summary.json) 记录本次验收。实体复位认卡偶发超时、SPI 环境 CRC 提示及 RAM 文件系统的持久化限制仍待后续处理。

@@ -1,0 +1,134 @@
+## Total Size      = 0x00217a70 = 2194032 Bytes
+StarFive # crc32 0x40200000 0x217a70
+crc32 for 40200000 ... 40417a6f ==> ac33c171
+StarFive # booti 0x40200000 - 0x50000000
+## Flattened Device Tree blob at 50000000
+   Booting using the fdt blob at 0x50000000
+   Using Device Tree in place at 0000000050000000, end 000000005000c43f
+
+Starting kernel ...
+
+clk u0_mipitx_dphy_clk_txesc already disabledcpu 1 is booting with OpenSBI!
+[vf2] DTB=0x0000000050000000 memory=0x0000000040200000..0x0000000048200000
+cpu 4 is booting with OpenSBI!
+cpu 2 is booting with OpenSBI!
+
+disk layout information:
+cpu 3 is booting with OpenSBI!
+1. super block:  block[0]
+2. inode bitmap: block[1 - 1]
+3. inode region: block[2 - 5]
+4. data bitmap:  block[6 - 6]
+5. data region:  block[7 - 518]
+block size = 4096 Byte, total size = 2 MB, total inode = 256
+
+[lab9] filesystem ready
+pgos$ ls /
+.
+..
+test_1
+test_2
+test_3
+test_4
+shell
+diag
+memview
+dev
+pgos$ mkdir boarddemo
+pgos$ ls /
+.
+..
+test_1
+test_2
+test_3
+test_4
+shell
+diag
+memview
+dev
+boarddemo
+pgos$ diag
+[diag] Try an unknown call with and without a fallback, then real dup.
+[syscall] unsupported pid=4 nr=0x000000007fffffff pc=0x000000000000103a
+[diag] write fd=1 -> X
+[diag] fallback pid=4 exit=0
+[syscall] unsupported pid=5 nr=0x000000007fffffff pc=0x000000000000103a
+[diag] required pid=5 exit=1
+[diag] write fd=3 -> X
+[diag] dup pid=6 exit=0
+[diag] PASS
+pgos$ memview
+[memview] 16 virtual pages, 4 KiB each. # mapped, . free, NO = no fit
+[first] start  ......##...#####  free=9 gaps=2 largest=6
+[first] +3 OK   ###...##...#####  free=6 gaps=2 largest=3
+[first] +5 NO   ###...##...#####  free=6 gaps=2 largest=3
+[best] start  ......##...#####  free=9 gaps=2 largest=6
+[best] +3 OK   ......##########  free=6 gaps=1 largest=6
+[best] +5 OK   #####.##########  free=1 gaps=1 largest=1
+[memview] PASS
+pgos$ memview 2 4 3
+[memview] 16 virtual pages, 4 KiB each. # mapped, . free, NO = no fit
+[first] start  ......##...#####  free=9 gaps=2 largest=6
+[first] +2 OK   ##....##...#####  free=7 gaps=2 largest=4
+[first] +4 OK   ########...#####  free=3 gaps=1 largest=3
+[first] +3 OK   ################  free=0 gaps=0 largest=0
+[best] start  ......##...#####  free=9 gaps=2 largest=6
+[best] +2 OK   ......####.#####  free=7 gaps=2 largest=6
+[best] +4 OK   ####..####.#####  free=3 gaps=2 largest=2
+[best] +3 NO   ####..####.#####  free=3 gaps=2 largest=2
+[memview] PASS
+pgos$ memview 17
+ERROR: usage: memview [pages ...] (1-16 each)
+pgos$ test_2
+file root: type = dir, inum = 0, nlink = 1, size = 704, offset = 0
+file ABC.txt: type = data, inum = 16, nlink = 1, size = 12390, offset = 12390
+read data = 498:ABCDEFGHIJKLMNOPQRST 499:ABCDEFGHIJKLMNOPQRST 
+directory root:
+dentry 0: inum = 0, name = .
+dentry 1: inum = 0, name = ..
+dentry 2: inum = 1, name = test_1
+dentry 3: inum = 2, name = test_2
+dentry 4: inum = 3, name = test_3
+dentry 5: inum = 4, name = test_4
+dentry 6: inum = 5, name = shell
+dentry 7: inum = 6, name = diag
+dentry 8: inum = 7, name = memview
+dentry 9: inum = 8, name = dev
+dentry 10: inum = 15, name = boarddemo
+dentry 11: inum = 16, name = ABC.txt
+pgos$ test_3
+/
+/new_workdir
+/new_workdir/2025_12_22/19:00
+read data = hello world!
+file hello.txt: type = data, inum = 20, nlink = 2, size = 12, offset = 12
+/
+directory root:
+dentry 0: inum = 0, name = .
+dentry 1: inum = 0, name = ..
+dentry 2: inum = 1, name = test_1
+dentry 3: inum = 2, name = test_2
+dentry 4: inum = 3, name = test_3
+dentry 5: inum = 4, name = test_4
+dentry 6: inum = 5, name = shell
+dentry 7: inum = 6, name = diag
+dentry 8: inum = 7, name = memview
+dentry 9: inum = 8, name = dev
+dentry 10: inum = 15, name = boarddemo
+dentry 11: inum = 16, name = ABC.txt
+dentry 12: inum = 17, name = new_workdir
+dentry 13: inum = 20, name = link.txt
+directory root:
+dentry 0: inum = 0, name = .
+dentry 1: inum = 0, name = ..
+dentry 2: inum = 1, name = test_1
+dentry 3: inum = 2, name = test_2
+dentry 4: inum = 3, name = test_3
+dentry 5: inum = 4, name = test_4
+dentry 6: inum = 5, name = shell
+dentry 7: inum = 6, name = diag
+dentry 8: inum = 7, name = memview
+dentry 9: inum = 8, name = dev
+dentry 10: inum = 15, name = boarddemo
+dentry 11: inum = 16, name = ABC.txt
+pgos$ 

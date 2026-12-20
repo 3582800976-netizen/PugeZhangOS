@@ -1,0 +1,59 @@
+{
+  "kind": "hardware-persistent-card-boot",
+  "status": "PASS",
+  "observed_utc": "2026-12-19T03:33:32.083070+00:00",
+  "kernel": "/boot/pgos/kernel-vf2.bin",
+  "kernel_sha256": "258965ac178a0a32b1ab738434d3564bc7ee54cf2f7e08724c7b7d768fa7b117",
+  "boot_partition": "/dev/mmcblk1p3, FAT, /boot",
+  "files_added": [
+    "/boot/pgos/kernel-vf2.bin",
+    "/boot/pgos/vf2-v1.3b.dtb",
+    "/boot/pgos/INSTALL.txt"
+  ],
+  "configuration_modified": [
+    "/boot/extlinux/extlinux.conf",
+    "/boot/uEnv.txt"
+  ],
+  "backup_on_card": "/boot/pgos-original-boot-20261219",
+  "linux_entries_retained": [
+    "l0",
+    "l0r"
+  ],
+  "default": "pgos",
+  "reset_verified": "Linux sudo reboot, unattended menu selection, kernel loaded from card",
+  "cold_power_cycle_verified": true,
+  "linux_fallback_boot_verified": true,
+  "filesystem": "RAM disk; runtime file changes disappear on reboot",
+  "firmware_or_partition_table_written": false,
+  "checks": {
+    "installer-pass": true,
+    "default-menu": true,
+    "kernel-read-from-card": true,
+    "dtb-read-from-card": true,
+    "dtb-address": true,
+    "four-harts": true,
+    "filesystem-ready": true,
+    "diag": true,
+    "memory-two-sequences": true,
+    "shell": true,
+    "no-kernel-panic": true
+  },
+  "log": "serial-20261218T181138Z.log",
+  "log_sha256": "217c0b59837b09c54d7fd4649a259783da16ced86bc091cdc8d44002d7dfdca1",
+  "warnings": [
+    "Physical reset has previously caused intermittent SD initialization failures; root cause not fixed.",
+    "Pre-existing SPI environment bad CRC warning remains; default environment is used.",
+    "Runtime filesystem is RAM-backed, so user-created files disappear on reboot.",
+    "Ubuntu u-boot-update may regenerate the custom boot menu."
+  ],
+  "original_configuration_hashes": {
+    "original-extlinux.conf": "38ae3bb85f0f9b5b818c170d9e04888c3b2bd8cf535d86564646d34108fd0b12",
+    "original-uEnv.txt": "be20ae6345ddd7e3ad81f417bbb57391a3d9ef28ebe2e38dfabb3408219b989d"
+  },
+  "complete_cold_boot_log": true,
+  "cold_start_evidence": "cold-start-summary.json",
+  "dtb_current_sha256": "187f309677df61fb6844787102e10a4a7773cc1ced7f81953bfa153bc20818fc",
+  "dtb_path_warnings_resolved": true,
+  "current_dtb_cold_boot_verified": true,
+  "latest_validation": "cold-boot-current-dtb-summary.json"
+}

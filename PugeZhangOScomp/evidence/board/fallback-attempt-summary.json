@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "updated_utc": "2026-12-19T07:11:24.131672+00:00",
+  "log": "fallback-20261219T065058Z.log",
+  "observed": "dwmci_s Response Timeout and BOOT fail 0xffffffff after physical reset. U-Boot menu not reached, Linux choice not sent.",
+  "linux_fallback_verified": false,
+  "configuration_changes_this_attempt": false,
+  "next": "Complete power cycle before testing original Linux entry.",
+  "reliability_issue": "Physical-reset card initialization has failed repeatedly; previous software reboot and user-reported power cycle succeeded."
+}

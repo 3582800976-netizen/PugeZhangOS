@@ -1,0 +1,37 @@
+{
+  "kind": "hardware-smoke",
+  "status": "PASS",
+  "observed_utc": "2026-12-18T16:47:15.564802+00:00",
+  "platform": "StarFive VisionFive 2",
+  "dram": "4 GiB",
+  "dtb": "/dtb/starfive/jh7110-starfive-visionfive-2-v1.3b.dtb",
+  "dtb_source": "mmc 1:3",
+  "dtb_bytes": 37952,
+  "kernel_load_address": "0x40200000",
+  "dtb_address": "0x50000000",
+  "kernel_bytes": 2194032,
+  "kernel_sha256": "258965ac178a0a32b1ab738434d3564bc7ee54cf2f7e08724c7b7d768fa7b117",
+  "kernel_crc32": "ac33c171",
+  "boot": "U-Boot loady to RAM then booti; no persistent boot change",
+  "checks": {
+    "image-transfer-size": true,
+    "crc32-matches-host": true,
+    "four-u74-harts": true,
+    "filesystem-ready": true,
+    "shell-mkdir": true,
+    "diag-outcomes": true,
+    "memory-comparisons": true,
+    "invalid-memory-argument": true,
+    "file-readback": true,
+    "link-create-delete": true,
+    "returned-to-shell": true,
+    "no-panic": true
+  },
+  "logs": {
+    "serial-20261218T164440Z.log": "7f7121edc7f603f2ef41f813d7bbbf8dd558f351da008d34a5cea969b97a7898",
+    "serial-20261218T162554Z.log": "b7a099d083d2111bb59aae2d5f863f96a1238c59001f742c1420b5e302b91707",
+    "serial-20261218T163849Z.log": "2477ccb1f888fa7c58f74a502acdee3a4e29d94a667f5516d095d6285deeb25a",
+    "ymodem-transfer.log": "31e83fc5bbb0d8a78a1601a49c663a00c7694c21a4aec1ddb7ed6b776bce26c2"
+  },
+  "scope": "Targeted hardware checks, independent of the 26 local QEMU scenarios. No claim of full hardware regression."
+}

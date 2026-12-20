@@ -1,0 +1,34 @@
+{
+  "kind": "hardware-current-dtb-complete-cold-boot",
+  "status": "PASS",
+  "observed_utc": "2026-12-20T03:55:43.130107+00:00",
+  "power_cycle": "User disconnected board power and USB serial, reconnected serial first, then confirmed board powered.",
+  "dtb_sha256": "187f309677df61fb6844787102e10a4a7773cc1ced7f81953bfa153bc20818fc",
+  "checks": {
+    "complete-spl-to-shell": true,
+    "no-host-boot-input": true,
+    "default-menu": true,
+    "kernel-read-from-card": true,
+    "current-dtb-read": true,
+    "safe-dtb-placement": true,
+    "all-four-harts": true,
+    "filesystem": true,
+    "no-fdt-path-warning": true,
+    "no-boot-failure": true,
+    "no-kernel-panic": true,
+    "diag": true,
+    "two-memory-sequences": true,
+    "checks-return-to-shell": true
+  },
+  "startup_log": "cold-boot-current-dtb-startup-only.log",
+  "startup_log_sha256": "3f96cf1c7a3c61fc08841b262ea8f9b818e3d0681f93a117fbd609bcf0d77a15",
+  "interactive_checks_log": "cold-boot-20261220T022834Z.log",
+  "interactive_checks_log_sha256": "faf1be07f9b635957127bb7bdd9e3981b41a72d1b139ce680609193a8a7b26de",
+  "remaining": [
+    "Physical reset has previously caused intermittent SD initialization failures; root cause not fixed.",
+    "Pre-existing SPI environment bad CRC warning remains; default environment is used.",
+    "Runtime filesystem is RAM-backed, so user-created files disappear on reboot.",
+    "Ubuntu u-boot-update may regenerate the custom boot menu."
+  ],
+  "scope": "One successful complete cold boot of the current configuration, plus three post-boot demo checks. Not a stress or all-peripheral test."
+}

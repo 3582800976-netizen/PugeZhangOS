@@ -1,0 +1,70 @@
+{
+  "source": "Existing StarFive 6.0.0 card image, /boot/dtbs/6.12.5-starfive/starfive/jh7110-starfive-visionfive-2-v1.3b.dtb",
+  "kernel_memory": [
+    "0x40200000",
+    "0x48200000"
+  ],
+  "nodes": {
+    "/opp-table-0/opp-312500000": {
+      "dtb-before-fix.dtb": false,
+      "dtb-vendor-v1.3b.dtb": true
+    },
+    "/opp-table-0/opp-417000000": {
+      "dtb-before-fix.dtb": false,
+      "dtb-vendor-v1.3b.dtb": true
+    },
+    "/opp-table-0/opp-625000000": {
+      "dtb-before-fix.dtb": false,
+      "dtb-vendor-v1.3b.dtb": true
+    },
+    "/opp-table-0/opp-1250000000": {
+      "dtb-before-fix.dtb": false,
+      "dtb-vendor-v1.3b.dtb": true
+    },
+    "/reserved-memory/linux,cma": {
+      "dtb-before-fix.dtb": false,
+      "dtb-vendor-v1.3b.dtb": true
+    }
+  },
+  "reserved_ranges": [
+    {
+      "node": "/reserved-memory/e24@c0000000",
+      "start": "0x6ce00000",
+      "size": "0x1600000",
+      "overlaps_kernel_memory": false
+    },
+    {
+      "node": "/reserved-memory/xrpbuffer@f0000000",
+      "start": "0x69c00000",
+      "size": "0x1ffffff",
+      "overlaps_kernel_memory": false
+    },
+    {
+      "node": "/reserved-memory/xrpbuffer@f0000000",
+      "start": "0x6bc00000",
+      "size": "0x1000",
+      "overlaps_kernel_memory": false
+    },
+    {
+      "node": "/reserved-memory/xrpbuffer@f0000000",
+      "start": "0x6bc01000",
+      "size": "0xfff000",
+      "overlaps_kernel_memory": false
+    },
+    {
+      "node": "/reserved-memory/xrpbuffer@f0000000",
+      "start": "0x6cc00000",
+      "size": "0x1000",
+      "overlaps_kernel_memory": false
+    },
+    {
+      "node": "/reserved-memory/linux,cma",
+      "start": "0x70000000",
+      "size": "0x20000000",
+      "overlaps_kernel_memory": false
+    }
+  ],
+  "old_sha256": "a8046b1304e1f0bd707de4f38b6b2a80a8e669eefa57749a6d54345c2b3673a6",
+  "vendor_sha256": "187f309677df61fb6844787102e10a4a7773cc1ced7f81953bfa153bc20818fc",
+  "reference": "https://raw.githubusercontent.com/starfive-tech/u-boot/JH7110_VisionFive2_devel/include/configs/starfive-visionfive2.h"
+}

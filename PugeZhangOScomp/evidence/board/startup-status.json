@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-18T16:26:50.172175+00:00",
+  "serial_device": "/dev/ttyUSB0",
+  "baud": 115200,
+  "log": "serial-20261218T162554Z.log",
+  "observations": [
+    "Received board boot output",
+    "Ubuntu 24.04.3 LTS starfive ttyS0 reached serial login",
+    "Sent username root; board requested Password"
+  ],
+  "own_kernel_started": true,
+  "card_or_firmware_reflashed": false,
+  "blocker": null,
+  "login": "Course default root credentials tried once after explicit user authorization; board responded Login incorrect.",
+  "current_state": "PugeZhangOS Shell reached; targeted hardware checks PASS",
+  "runtime_evidence": "runtime-summary.json"
+}

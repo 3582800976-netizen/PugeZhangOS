@@ -1,0 +1,14 @@
+{
+  "updated_utc": "2026-12-19T03:33:32.083070+00:00",
+  "status": "PASS",
+  "log": "serial-20261218T175337Z.log",
+  "observation": "Current DTB complete cold boot, automatic card startup, Linux fallback, normal reboot return and demos all verified. Physical-reset initialization remains intermittent.",
+  "card_written": true,
+  "firmware_written": false,
+  "persistent_startup_configured": true,
+  "previous_ram_boot": "PASS, see runtime-summary.json",
+  "next_action": null,
+  "credential_source": "https://webtechie.be/post/first-test-of-java-on-the-starfive-visionfive-2-lite-risc-v/",
+  "runtime_evidence": "persistent-runtime-summary.json",
+  "latest_evidence": "cold-boot-current-dtb-summary.json"
+}

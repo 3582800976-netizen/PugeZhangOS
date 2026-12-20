@@ -1,0 +1,103 @@
+riscv64-linux-gnu-gcc -E -P -x c  linker/kernel.ld -o target/qemu/kernel/kernel.ld
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/boot/entry.o kernel/boot/entry.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/proc/swtch.o kernel/proc/swtch.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/trampoline.o kernel/trap/trampoline.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/trap.o kernel/trap/trap.S
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/main.o kernel/main.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/arch/sbi.o kernel/arch/sbi.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/boot/start.o kernel/boot/start.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/bitmap.o kernel/fs/bitmap.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/buf.o kernel/fs/buf.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/dentry.o kernel/fs/dentry.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/device.o kernel/fs/device.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/fs.o kernel/fs/fs.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/inode.o kernel/fs/inode.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/fs/virtio.o kernel/fs/virtio.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lib/console.o kernel/lib/console.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lib/cpu.o kernel/lib/cpu.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lib/print.o kernel/lib/print.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lib/uart.o kernel/lib/uart.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lib/utils.o kernel/lib/utils.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lock/sleeplock.o kernel/lock/sleeplock.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/lock/spinlock.o kernel/lock/spinlock.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/mem/kvm.o kernel/mem/kvm.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/mem/mmap.o kernel/mem/mmap.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/mem/pmem.o kernel/mem/pmem.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/mem/uvm.o kernel/mem/uvm.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/proc/exec.o kernel/proc/exec.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser '-DINIT_PROGRAM="test_1"' -c -o target/qemu/user/initcode.o user/initcode.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/syscall/linux.o kernel/syscall/linux.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/syscall/syscall.o kernel/syscall/syscall.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/syscall/sysfunc.o kernel/syscall/sysfunc.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/plic.o kernel/trap/plic.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/timer.o kernel/trap/timer.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/trap_kernel.o kernel/trap/trap_kernel.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/trap/trap_user.o kernel/trap/trap_user.c
+cc -std=c11 -O2 -Wall -Wextra -Werror  -o target/qemu/mkfs tools/mkfs/mkfs.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/test_1.o user/test_1.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/help.o user/help.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/syscall.o user/syscall.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/test_2.o user/test_2.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/test_3.o user/test_3.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/test_4.o user/test_4.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/shell.o user/shell.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/diag.o user/diag.c
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -Iuser -c -o target/qemu/user/memview.o user/memview.c
+riscv64-linux-gnu-ld -z max-page-size=4096 -T linker/user.ld target/qemu/user/initcode.o -o target/qemu/user/initcode.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/test_1.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/test_1.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/test_2.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/test_2.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/test_3.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/test_3.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/test_4.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/test_4.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/shell.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/shell.elf
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/diag.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/diag.elf
+riscv64-linux-gnu-objcopy -O binary target/qemu/user/initcode.elf target/qemu/user/initcode.bin
+xxd -i -n target_user_initcode target/qemu/user/initcode.bin > target/qemu/user/initcode.h
+riscv64-linux-gnu-ld -z max-page-size=4096 -s -static -T linker/user_test.ld target/qemu/user/memview.o target/qemu/user/help.o target/qemu/user/syscall.o -o target/qemu/user/memview.elf
+riscv64-linux-gnu-gcc -Wall -Werror -O -fno-omit-frame-pointer -ggdb -gdwarf-2 -std=gnu17 -MD -mcmodel=medany -march=rv64gc -mabi=lp64d -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -DNCPU=1 -Itarget/qemu/user -c -o target/qemu/kernel/proc/proc.o kernel/proc/proc.c
+created /tmp/pgos-comp-virtio-100nojrj/test_1.img (1311787 blocks of 4096 bytes) with 7 Lab 9 programs
+riscv64-linux-gnu-ld -z max-page-size=4096 -T target/qemu/kernel/kernel.ld  target/qemu/kernel/boot/entry.o  target/qemu/kernel/proc/swtch.o  target/qemu/kernel/trap/trampoline.o  target/qemu/kernel/trap/trap.o  target/qemu/kernel/main.o  target/qemu/kernel/arch/sbi.o  target/qemu/kernel/boot/start.o  target/qemu/kernel/fs/bitmap.o  target/qemu/kernel/fs/buf.o  target/qemu/kernel/fs/dentry.o  target/qemu/kernel/fs/device.o  target/qemu/kernel/fs/fs.o  target/qemu/kernel/fs/inode.o  target/qemu/kernel/fs/virtio.o  target/qemu/kernel/lib/console.o  target/qemu/kernel/lib/cpu.o  target/qemu/kernel/lib/print.o  target/qemu/kernel/lib/uart.o  target/qemu/kernel/lib/utils.o  target/qemu/kernel/lock/sleeplock.o  target/qemu/kernel/lock/spinlock.o  target/qemu/kernel/mem/kvm.o  target/qemu/kernel/mem/mmap.o  target/qemu/kernel/mem/pmem.o  target/qemu/kernel/mem/uvm.o  target/qemu/kernel/proc/exec.o  target/qemu/kernel/proc/proc.o  target/qemu/kernel/syscall/linux.o  target/qemu/kernel/syscall/syscall.o  target/qemu/kernel/syscall/sysfunc.o  target/qemu/kernel/trap/plic.o  target/qemu/kernel/trap/timer.o  target/qemu/kernel/trap/trap_kernel.o  target/qemu/kernel/trap/trap_user.o -o target/qemu/kernel/kernel-qemu.elf
+qemu-system-riscv64   -machine virt -bios default -kernel target/qemu/kernel/kernel-qemu.elf   -m 130M -smp 1 -nographic   -global virtio-mmio.force-legacy=on -drive "file=/tmp/pgos-comp-virtio-100nojrj/test_1.img,if=none,format=raw,id=x0" -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+OpenSBI v0.7
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 128 KB
+Runtime SBI Version    : 0.2
+
+MIDELEG : 0x0000000000000222
+MEDELEG : 0x000000000000b109
+PMP0    : 0x0000000080000000-0x000000008001ffff (A)
+PMP1    : 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+cpu 0 is booting with OpenSBI!
+
+disk layout information:
+1. super block:  block[0]
+2. inode bitmap: block[1 - 2]
+3. inode region: block[3 - 1026]
+4. data bitmap:  block[1027 - 1066]
+5. data region:  block[1067 - 1311786]
+block size = 4096 Byte, total size = 5124 MB, total inode = 65536
+
+[lab9] filesystem ready
+get 4 argument:
+arg 0 = test_1
+arg 1 = 111
+arg 2 = 222
+arg 3 = 333
+INPUT: line from qemu
+OUTPUT: line from qemu
+ERROR: line from qemu
+[lab9] init child exit=0
+qemu-system-riscv64: terminating on signal 15 from pid 19 (python3)
+make[1]: *** [Makefile:144: run] Terminated

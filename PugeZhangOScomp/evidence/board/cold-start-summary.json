@@ -1,0 +1,18 @@
+{
+  "kind": "hardware-cold-start-observation",
+  "status": "PASS-with-partial-log",
+  "observed_utc": "2026-12-19T06:50:53.794235+00:00",
+  "user_report": "Both USB connections unplugged, serial module reconnected before board USB-C power; user confirmed board powered.",
+  "complete_boot_log": false,
+  "logging_gap": "Previous one-hour serial listener timed out while awaiting user. Reconnected after power-on.",
+  "host_boot_commands_sent": false,
+  "observations": [
+    "Received partial SPL banner on reconnect",
+    "Newline returned PugeZhangOS Shell",
+    "diag PASS",
+    "Both memview sequences PASS"
+  ],
+  "log": "serial-20261219T064930Z.log",
+  "log_sha256": "dafc51f24e3dd2f8b4c4f41dcbd69223b16256cfa62d269e95572ad0cf74aaed",
+  "remaining": "Original Linux fallback and full uninterrupted cold boot capture still need verification."
+}

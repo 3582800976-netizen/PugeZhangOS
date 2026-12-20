@@ -1,0 +1,11 @@
+{
+  "pid": 589240,
+  "log": "/home/zpg/Work/PugeZhangOScomp/evidence/board/cold-boot-20261220T022834Z.log",
+  "state": "pgos-shell",
+  "started_utc": "2026-12-20T02:28:34.556273+00:00",
+  "host_transmitted_bytes": 0,
+  "saw_spl": true,
+  "saw_card_kernel_load": true,
+  "purpose": "Read-only cold boot capture. No menu selection or autoboot interruption.",
+  "shell_seen_utc": "2026-12-20T03:54:09.330701+00:00"
+}

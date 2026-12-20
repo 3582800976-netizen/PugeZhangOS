@@ -1,0 +1,33 @@
+{
+  "kind": "hardware-linux-fallback-and-dtb-fix",
+  "status": "PASS",
+  "observed_utc": "2026-12-19T08:52:57.767756+00:00",
+  "checks": {
+    "linux-menu-selected": true,
+    "linux-login": true,
+    "linux-kernel": true,
+    "kernel-hash-preserved": true,
+    "dtb-update-pass": true,
+    "default-returns-pgos": true,
+    "new-dtb-loaded": true,
+    "no-fdt-path-warnings": true,
+    "four-harts": true,
+    "diag": true,
+    "memory-comparisons": true,
+    "file-readback": true,
+    "shell": true
+  },
+  "log": "fallback-20261219T081912Z.log",
+  "log_sha256": "483f5ac4d8a4619bedf8d4f5702a46e2ff35e3799171cb9e2e1a447746d4c390",
+  "dtb_before_sha256": "a8046b1304e1f0bd707de4f38b6b2a80a8e669eefa57749a6d54345c2b3673a6",
+  "dtb_after_sha256": "187f309677df61fb6844787102e10a4a7773cc1ced7f81953bfa153bc20818fc",
+  "dtb_backup_on_card": "/boot/pgos/vf2-v1.3b.before-vendor-fix.dtb",
+  "dtb_source": "Original Linux 6.12.5-starfive v1.3b DTB from the StarFive 6.0.0 card image",
+  "current_dtb_cold_boot_verified": false,
+  "remaining": [
+    "Full uninterrupted cold boot with current DTB",
+    "Intermittent physical-reset SD initialization failure",
+    "Existing SPI environment bad-CRC warning; default environment used",
+    "Ubuntu u-boot-update can regenerate custom menu"
+  ]
+}

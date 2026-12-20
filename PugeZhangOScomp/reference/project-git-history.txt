@@ -1,0 +1,1711 @@
+commit 6a1d5c6a6fb5efe689e57a3ed144efa85c71d372
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Mon Nov 30 18:27:30 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Mon Nov 30 18:27:30 2026 +0800
+
+    feat(lab9): run disk programs and an interactive shell
+
+ PugeZhangOSall/Makefile                            |  37 +-
+ PugeZhangOSall/README.md                           |  20 +-
+ PugeZhangOSall/kernel/fs/dentry.c                  | 272 ++++++++++-
+ PugeZhangOSall/kernel/fs/device.c                  | 170 +++++++
+ PugeZhangOSall/kernel/fs/fs.c                      | 229 ++++++++-
+ PugeZhangOSall/kernel/fs/method.h                  |  23 +
+ PugeZhangOSall/kernel/fs/type.h                    |  62 ++-
+ PugeZhangOSall/kernel/lib/console.c                | 147 ++++++
+ PugeZhangOSall/kernel/lib/method.h                 |   7 +
+ PugeZhangOSall/kernel/lib/print.c                  |   1 +
+ PugeZhangOSall/kernel/lib/type.h                   |  14 +
+ PugeZhangOSall/kernel/lib/uart.c                   |   7 +-
+ PugeZhangOSall/kernel/mem/method.h                 |   6 +-
+ PugeZhangOSall/kernel/mem/pmem.c                   |  12 +
+ PugeZhangOSall/kernel/mem/uvm.c                    |  22 +-
+ PugeZhangOSall/kernel/proc/exec.c                  | 244 +++++++++
+ PugeZhangOSall/kernel/proc/method.h                |   4 +
+ PugeZhangOSall/kernel/proc/proc.c                  |  34 +-
+ PugeZhangOSall/kernel/proc/type.h                  |  88 +++-
+ PugeZhangOSall/kernel/syscall/method.h             |  19 +-
+ PugeZhangOSall/kernel/syscall/syscall.c            |  54 +-
+ PugeZhangOSall/kernel/syscall/sysfunc.c            | 265 ++++++++--
+ PugeZhangOSall/kernel/syscall/type.h               |  45 +-
+ PugeZhangOSall/kernel/trap/trap_user.c             |   2 +
+ PugeZhangOSall/linker/user_test.ld                 |  41 ++
+ PugeZhangOSall/tools/mkfs/mkfs.c                   | 218 ++++++---
+ PugeZhangOSall/user/help.c                         | 169 +++++++
+ PugeZhangOSall/user/help.h                         | 101 ++++
+ PugeZhangOSall/user/initcode.c                     |  34 +-
+ PugeZhangOSall/user/shell.c                        | 211 ++++++++
+ PugeZhangOSall/user/syscall.c                      | 198 ++++++++
+ PugeZhangOSall/user/syscall_num.h                  |  43 +-
+ PugeZhangOSall/user/test_1.c                       |  30 ++
+ PugeZhangOSall/user/test_2.c                       |  66 +++
+ PugeZhangOSall/user/test_3.c                       |  78 +++
+ PugeZhangOSall/user/test_4.c                       |  67 +++
+ PugeZhangOSall/user/test_extra_io.c                |  61 +++
+ README.md                                          |  10 +-
+ docs/COURSE_FRAMEWORK.md                           |   3 +
+ docs/COURSE_MATERIALS.md                           |   3 +-
+ docs/ROADMAP.md                                    |   2 +-
+ docs/SYSTEM_FRAMEWORK.md                           |  15 +-
+ lab9/README.md                                     |  98 ++--
+ lab9/course/.gitignore                             |   4 +
+ lab9/course/LICENSE                                | 339 +++++++++++++
+ lab9/course/Makefile                               | 204 ++++++++
+ lab9/course/README.md                              | 407 +++++++++++++++
+ lab9/course/common.mk                              |  28 ++
+ lab9/course/kernel.ld                              |  59 +++
+ lab9/course/picture/test-1.png                     | Bin 0 -> 92956 bytes
+ lab9/course/picture/test-2.png                     | Bin 0 -> 181919 bytes
+ lab9/course/picture/test-3.png                     | Bin 0 -> 317963 bytes
+ lab9/course/picture/test-4.png                     | Bin 0 -> 225578 bytes
+ lab9/course/registers.xml                          | 129 +++++
+ lab9/course/spec/design.yaml                       |  20 +
+ lab9/course/spec/modules/arch.yaml                 | 173 +++++++
+ lab9/course/spec/modules/boot.yaml                 |  56 +++
+ lab9/course/spec/modules/console.yaml              | 117 +++++
+ lab9/course/spec/modules/lock.yaml                 |  62 +++
+ lab9/course/spec/modules/memory.yaml               | 111 +++++
+ lab9/course/spec/modules/process.yaml              | 149 ++++++
+ lab9/course/spec/modules/sleep-timer.yaml          |  35 ++
+ lab9/course/spec/modules/syscall.yaml              |  98 ++++
+ lab9/course/spec/modules/toolchain.yaml            |  50 ++
+ lab9/course/spec/modules/trap.yaml                 | 133 +++++
+ lab9/course/spec/modules/user.yaml                 |  20 +
+ lab9/course/spec/modules/usertrap.yaml             |  51 ++
+ lab9/course/spec/modules/uvm.yaml                  | 109 +++++
+ lab9/course/spec/patches/lab1.yaml                 |  28 ++
+ lab9/course/spec/patches/lab2.yaml                 |  38 ++
+ lab9/course/spec/patches/lab3.yaml                 |  29 ++
+ lab9/course/spec/patches/lab4.yaml                 |  35 ++
+ lab9/course/spec/patches/lab5.yaml                 | 111 +++++
+ lab9/course/spec/patches/lab6.yaml                 |  20 +
+ lab9/course/src/kernel/arch/method.h               | 184 +++++++
+ lab9/course/src/kernel/arch/mod.h                  |   3 +
+ lab9/course/src/kernel/arch/sbi.c                  |  57 +++
+ lab9/course/src/kernel/arch/type.h                 |  77 +++
+ lab9/course/src/kernel/boot/entry.S                |  63 +++
+ lab9/course/src/kernel/boot/start.c                |  23 +
+ lab9/course/src/kernel/fs/bitmap.c                 | 131 +++++
+ lab9/course/src/kernel/fs/buf.c                    | 182 +++++++
+ lab9/course/src/kernel/fs/dentry.c                 | 498 +++++++++++++++++++
+ lab9/course/src/kernel/fs/device.c                 | 170 +++++++
+ lab9/course/src/kernel/fs/fs.c                     | 293 +++++++++++
+ lab9/course/src/kernel/fs/inode.c                  | 419 ++++++++++++++++
+ lab9/course/src/kernel/fs/method.h                 |  85 ++++
+ lab9/course/src/kernel/fs/mod.h                    |   4 +
+ lab9/course/src/kernel/fs/sdio.c                   | 544 +++++++++++++++++++++
+ lab9/course/src/kernel/fs/type.h                   | 478 ++++++++++++++++++
+ lab9/course/src/kernel/fs/virtio.c                 | 254 ++++++++++
+ lab9/course/src/kernel/lib/console.c               | 147 ++++++
+ lab9/course/src/kernel/lib/cpu.c                   |  23 +
+ lab9/course/src/kernel/lib/method.h                |  36 ++
+ lab9/course/src/kernel/lib/mod.h                   |   5 +
+ lab9/course/src/kernel/lib/print.c                 | 207 ++++++++
+ lab9/course/src/kernel/lib/type.h                  |  70 +++
+ lab9/course/src/kernel/lib/uart.c                  |  77 +++
+ lab9/course/src/kernel/lib/utils.c                 |  49 ++
+ lab9/course/src/kernel/lock/method.h               |  18 +
+ lab9/course/src/kernel/lock/mod.h                  |   5 +
+ lab9/course/src/kernel/lock/sleeplock.c            |  48 ++
+ lab9/course/src/kernel/lock/spinlock.c             |  69 +++
+ lab9/course/src/kernel/lock/type.h                 |  19 +
+ lab9/course/src/kernel/main.c                      |  74 +++
+ lab9/course/src/kernel/mem/kvm.c                   | 254 ++++++++++
+ lab9/course/src/kernel/mem/method.h                |  41 ++
+ lab9/course/src/kernel/mem/mmap.c                  |  93 ++++
+ lab9/course/src/kernel/mem/mod.h                   |   6 +
+ lab9/course/src/kernel/mem/pmem.c                  | 123 +++++
+ lab9/course/src/kernel/mem/type.h                  | 170 +++++++
+ lab9/course/src/kernel/mem/uvm.c                   | 543 ++++++++++++++++++++
+ lab9/course/src/kernel/proc/exec.c                 | 244 +++++++++
+ lab9/course/src/kernel/proc/method.h               |  22 +
+ lab9/course/src/kernel/proc/mod.h                  |   5 +
+ lab9/course/src/kernel/proc/proc.c                 | 504 +++++++++++++++++++
+ lab9/course/src/kernel/proc/swtch.S                |  40 ++
+ lab9/course/src/kernel/proc/type.h                 | 186 +++++++
+ lab9/course/src/kernel/syscall/method.h            |  33 ++
+ lab9/course/src/kernel/syscall/mod.h               |   6 +
+ lab9/course/src/kernel/syscall/syscall.c           | 108 ++++
+ lab9/course/src/kernel/syscall/sysfunc.c           | 354 ++++++++++++++
+ lab9/course/src/kernel/syscall/type.h              |  32 ++
+ lab9/course/src/kernel/trap/method.h               |  29 ++
+ lab9/course/src/kernel/trap/mod.h                  |   9 +
+ lab9/course/src/kernel/trap/plic.c                 |  46 ++
+ lab9/course/src/kernel/trap/timer.c                |  58 +++
+ lab9/course/src/kernel/trap/trampoline.S           | 133 +++++
+ lab9/course/src/kernel/trap/trap.S                 |  87 ++++
+ lab9/course/src/kernel/trap/trap_kernel.c          | 156 ++++++
+ lab9/course/src/kernel/trap/trap_user.c            |  75 +++
+ lab9/course/src/kernel/trap/type.h                 |  37 ++
+ lab9/course/src/mkfs/mkfs.c                        | 310 ++++++++++++
+ lab9/course/src/mkfs/mkfs.h                        |  93 ++++
+ lab9/course/src/user/help.c                        | 169 +++++++
+ lab9/course/src/user/help.h                        | 101 ++++
+ lab9/course/src/user/initcode.c                    |  36 ++
+ lab9/course/src/user/shell.c                       | 211 ++++++++
+ lab9/course/src/user/sys.h                         |  30 ++
+ lab9/course/src/user/syscall.c                     | 198 ++++++++
+ lab9/course/src/user/syscall_arch.h                |  80 +++
+ lab9/course/src/user/syscall_num.h                 |  22 +
+ lab9/course/src/user/test_1.c                      |  30 ++
+ lab9/course/src/user/test_2.c                      |  66 +++
+ lab9/course/src/user/test_3.c                      |  78 +++
+ lab9/course/src/user/test_4.c                      |  67 +++
+ lab9/course/src/user/test_extra_io.c               |  61 +++
+ lab9/course/user.ld                                |  39 ++
+ lab9/course/user_test.ld                           |  41 ++
+ lab9/docs/evidence/course-2026-11-30/README.md     |  25 +
+ .../docs/evidence/course-2026-11-30/shell-cpu2.log | 133 +++++
+ .../course-2026-11-30/shell-remount-cpu2.log       |  47 ++
+ .../evidence/course-2026-11-30/standalone-cpu2.log | 133 +++++
+ lab9/docs/evidence/course-2026-11-30/summary.txt   |   9 +
+ .../evidence/course-2026-11-30/test_1-cpu1.log     |  99 ++++
+ .../evidence/course-2026-11-30/test_1-cpu2.log     |  97 ++++
+ .../evidence/course-2026-11-30/test_2-cpu2.log     | 105 ++++
+ .../evidence/course-2026-11-30/test_3-cpu2.log     | 118 +++++
+ .../evidence/course-2026-11-30/test_4-cpu2.log     | 110 +++++
+ .../course-2026-11-30/test_extra_io-cpu2.log       |  95 ++++
+ lab9/tests/run-qemu-checks.py                      | 153 ++++++
+ 161 files changed, 16003 insertions(+), 306 deletions(-)
+
+commit 52c52086c5d6138faae752956b8bef93fb10c671
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Sun Nov 29 17:07:32 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Sun Nov 29 17:07:32 2026 +0800
+
+    feat(lab8): add inode directories and path lookup
+
+ PugeZhangOSall/.gitignore                          |   1 +
+ PugeZhangOSall/LICENSE                             | 339 +++++++++++
+ PugeZhangOSall/Makefile                            | 187 ++++++
+ PugeZhangOSall/README.md                           |  46 ++
+ PugeZhangOSall/common.mk                           |  28 +
+ PugeZhangOSall/kernel/arch/method.h                | 184 ++++++
+ PugeZhangOSall/kernel/arch/mod.h                   |   3 +
+ PugeZhangOSall/kernel/arch/sbi.c                   |  57 ++
+ PugeZhangOSall/kernel/arch/type.h                  |  77 +++
+ PugeZhangOSall/kernel/boot/entry.S                 |  63 ++
+ PugeZhangOSall/kernel/boot/start.c                 |  23 +
+ PugeZhangOSall/kernel/fs/bitmap.c                  | 131 +++++
+ PugeZhangOSall/kernel/fs/buf.c                     | 182 ++++++
+ PugeZhangOSall/kernel/fs/dentry.c                  | 240 ++++++++
+ PugeZhangOSall/kernel/fs/fs.c                      |  84 +++
+ PugeZhangOSall/kernel/fs/inode.c                   | 419 +++++++++++++
+ PugeZhangOSall/kernel/fs/method.h                  |  62 ++
+ PugeZhangOSall/kernel/fs/mod.h                     |   4 +
+ PugeZhangOSall/kernel/fs/sdio.c                    | 544 +++++++++++++++++
+ PugeZhangOSall/kernel/fs/type.h                    | 440 ++++++++++++++
+ PugeZhangOSall/kernel/fs/virtio.c                  | 254 ++++++++
+ PugeZhangOSall/kernel/lib/cpu.c                    |  23 +
+ PugeZhangOSall/kernel/lib/method.h                 |  29 +
+ PugeZhangOSall/kernel/lib/mod.h                    |   5 +
+ PugeZhangOSall/kernel/lib/print.c                  | 206 +++++++
+ PugeZhangOSall/kernel/lib/type.h                   |  56 ++
+ PugeZhangOSall/kernel/lib/uart.c                   |  82 +++
+ PugeZhangOSall/kernel/lib/utils.c                  |  49 ++
+ PugeZhangOSall/kernel/lock/method.h                |  18 +
+ PugeZhangOSall/kernel/lock/mod.h                   |   5 +
+ PugeZhangOSall/kernel/lock/sleeplock.c             |  48 ++
+ PugeZhangOSall/kernel/lock/spinlock.c              |  69 +++
+ PugeZhangOSall/kernel/lock/type.h                  |  19 +
+ PugeZhangOSall/kernel/main.c                       |  74 +++
+ PugeZhangOSall/kernel/mem/kvm.c                    | 254 ++++++++
+ PugeZhangOSall/kernel/mem/method.h                 |  39 ++
+ PugeZhangOSall/kernel/mem/mmap.c                   |  93 +++
+ PugeZhangOSall/kernel/mem/mod.h                    |   6 +
+ PugeZhangOSall/kernel/mem/pmem.c                   | 111 ++++
+ PugeZhangOSall/kernel/mem/type.h                   | 170 ++++++
+ PugeZhangOSall/kernel/mem/uvm.c                    | 539 +++++++++++++++++
+ PugeZhangOSall/kernel/proc/method.h                |  18 +
+ PugeZhangOSall/kernel/proc/mod.h                   |   5 +
+ PugeZhangOSall/kernel/proc/proc.c                  | 474 +++++++++++++++
+ PugeZhangOSall/kernel/proc/swtch.S                 |  40 ++
+ PugeZhangOSall/kernel/proc/type.h                  | 116 ++++
+ PugeZhangOSall/kernel/syscall/method.h             |  18 +
+ PugeZhangOSall/kernel/syscall/mod.h                |   6 +
+ PugeZhangOSall/kernel/syscall/syscall.c            |  88 +++
+ PugeZhangOSall/kernel/syscall/sysfunc.c            | 147 +++++
+ PugeZhangOSall/kernel/syscall/type.h               |  31 +
+ PugeZhangOSall/kernel/trap/method.h                |  29 +
+ PugeZhangOSall/kernel/trap/mod.h                   |   9 +
+ PugeZhangOSall/kernel/trap/plic.c                  |  46 ++
+ PugeZhangOSall/kernel/trap/timer.c                 |  58 ++
+ PugeZhangOSall/kernel/trap/trampoline.S            | 133 +++++
+ PugeZhangOSall/kernel/trap/trap.S                  |  87 +++
+ PugeZhangOSall/kernel/trap/trap_kernel.c           | 156 +++++
+ PugeZhangOSall/kernel/trap/trap_user.c             |  73 +++
+ PugeZhangOSall/kernel/trap/type.h                  |  37 ++
+ PugeZhangOSall/linker/kernel.ld                    |  59 ++
+ PugeZhangOSall/linker/user.ld                      |  39 ++
+ PugeZhangOSall/tools/mkfs/mkfs.c                   | 206 +++++++
+ PugeZhangOSall/tools/mkfs/mkfs.h                   |  93 +++
+ PugeZhangOSall/user/initcode.c                     |   8 +
+ PugeZhangOSall/user/sys.h                          |  30 +
+ PugeZhangOSall/user/syscall_arch.h                 |  80 +++
+ PugeZhangOSall/user/syscall_num.h                  |  21 +
+ README.md                                          |  13 +-
+ docs/COURSE_FRAMEWORK.md                           |   3 +
+ docs/COURSE_MATERIALS.md                           |   9 +-
+ docs/COURSE_MATERIALS.sha256                       |   3 +
+ docs/ROADMAP.md                                    |   2 +-
+ docs/SYSTEM_FRAMEWORK.md                           |  17 +-
+ .../lab1-lab3\344\270\262\350\256\262.pptx"        | Bin 0 -> 3276850 bytes
+ ...346\213\224\345\260\226\347\217\255-lab-5.pptx" | Bin 0 -> 1204507 bytes
+ .../Lab4-Lab6\344\270\262\350\256\262.pptx"        | Bin 0 -> 2479679 bytes
+ lab8/README.md                                     |  93 +--
+ lab8/course/.gitignore                             |   4 +
+ lab8/course/LICENSE                                | 339 +++++++++++
+ lab8/course/Makefile                               | 187 ++++++
+ lab8/course/README.md                              | 649 +++++++++++++++++++++
+ lab8/course/common.mk                              |  28 +
+ lab8/course/kernel.ld                              |  59 ++
+ lab8/course/picture/test-1.png                     | Bin 0 -> 36110 bytes
+ lab8/course/picture/test-2.png                     | Bin 0 -> 49841 bytes
+ lab8/course/picture/test-3.png                     | Bin 0 -> 57673 bytes
+ lab8/course/picture/test-4.png                     | Bin 0 -> 21076 bytes
+ lab8/course/registers.xml                          | 129 ++++
+ lab8/course/spec/design.yaml                       |  20 +
+ lab8/course/spec/modules/arch.yaml                 | 173 ++++++
+ lab8/course/spec/modules/boot.yaml                 |  56 ++
+ lab8/course/spec/modules/console.yaml              | 117 ++++
+ lab8/course/spec/modules/lock.yaml                 |  62 ++
+ lab8/course/spec/modules/memory.yaml               | 111 ++++
+ lab8/course/spec/modules/process.yaml              | 149 +++++
+ lab8/course/spec/modules/sleep-timer.yaml          |  35 ++
+ lab8/course/spec/modules/syscall.yaml              |  98 ++++
+ lab8/course/spec/modules/toolchain.yaml            |  50 ++
+ lab8/course/spec/modules/trap.yaml                 | 133 +++++
+ lab8/course/spec/modules/user.yaml                 |  20 +
+ lab8/course/spec/modules/usertrap.yaml             |  51 ++
+ lab8/course/spec/modules/uvm.yaml                  | 109 ++++
+ lab8/course/spec/patches/lab1.yaml                 |  28 +
+ lab8/course/spec/patches/lab2.yaml                 |  38 ++
+ lab8/course/spec/patches/lab3.yaml                 |  29 +
+ lab8/course/spec/patches/lab4.yaml                 |  35 ++
+ lab8/course/spec/patches/lab5.yaml                 | 111 ++++
+ lab8/course/spec/patches/lab6.yaml                 |  20 +
+ lab8/course/src/kernel/arch/method.h               | 184 ++++++
+ lab8/course/src/kernel/arch/mod.h                  |   3 +
+ lab8/course/src/kernel/arch/sbi.c                  |  57 ++
+ lab8/course/src/kernel/arch/type.h                 |  77 +++
+ lab8/course/src/kernel/boot/entry.S                |  63 ++
+ lab8/course/src/kernel/boot/start.c                |  23 +
+ lab8/course/src/kernel/fs/bitmap.c                 | 131 +++++
+ lab8/course/src/kernel/fs/buf.c                    | 182 ++++++
+ lab8/course/src/kernel/fs/dentry.c                 | 240 ++++++++
+ lab8/course/src/kernel/fs/fs.c                     |  84 +++
+ lab8/course/src/kernel/fs/inode.c                  | 419 +++++++++++++
+ lab8/course/src/kernel/fs/method.h                 |  62 ++
+ lab8/course/src/kernel/fs/mod.h                    |   4 +
+ lab8/course/src/kernel/fs/sdio.c                   | 544 +++++++++++++++++
+ lab8/course/src/kernel/fs/type.h                   | 440 ++++++++++++++
+ lab8/course/src/kernel/fs/virtio.c                 | 254 ++++++++
+ lab8/course/src/kernel/lib/cpu.c                   |  23 +
+ lab8/course/src/kernel/lib/method.h                |  29 +
+ lab8/course/src/kernel/lib/mod.h                   |   5 +
+ lab8/course/src/kernel/lib/print.c                 | 206 +++++++
+ lab8/course/src/kernel/lib/type.h                  |  56 ++
+ lab8/course/src/kernel/lib/uart.c                  |  82 +++
+ lab8/course/src/kernel/lib/utils.c                 |  49 ++
+ lab8/course/src/kernel/lock/method.h               |  18 +
+ lab8/course/src/kernel/lock/mod.h                  |   5 +
+ lab8/course/src/kernel/lock/sleeplock.c            |  48 ++
+ lab8/course/src/kernel/lock/spinlock.c             |  69 +++
+ lab8/course/src/kernel/lock/type.h                 |  19 +
+ lab8/course/src/kernel/main.c                      |  74 +++
+ lab8/course/src/kernel/mem/kvm.c                   | 254 ++++++++
+ lab8/course/src/kernel/mem/method.h                |  39 ++
+ lab8/course/src/kernel/mem/mmap.c                  |  93 +++
+ lab8/course/src/kernel/mem/mod.h                   |   6 +
+ lab8/course/src/kernel/mem/pmem.c                  | 111 ++++
+ lab8/course/src/kernel/mem/type.h                  | 170 ++++++
+ lab8/course/src/kernel/mem/uvm.c                   | 539 +++++++++++++++++
+ lab8/course/src/kernel/proc/method.h               |  18 +
+ lab8/course/src/kernel/proc/mod.h                  |   5 +
+ lab8/course/src/kernel/proc/proc.c                 | 474 +++++++++++++++
+ lab8/course/src/kernel/proc/swtch.S                |  40 ++
+ lab8/course/src/kernel/proc/type.h                 | 116 ++++
+ lab8/course/src/kernel/syscall/method.h            |  18 +
+ lab8/course/src/kernel/syscall/mod.h               |   6 +
+ lab8/course/src/kernel/syscall/syscall.c           |  88 +++
+ lab8/course/src/kernel/syscall/sysfunc.c           | 147 +++++
+ lab8/course/src/kernel/syscall/type.h              |  31 +
+ lab8/course/src/kernel/trap/method.h               |  29 +
+ lab8/course/src/kernel/trap/mod.h                  |   9 +
+ lab8/course/src/kernel/trap/plic.c                 |  46 ++
+ lab8/course/src/kernel/trap/timer.c                |  58 ++
+ lab8/course/src/kernel/trap/trampoline.S           | 133 +++++
+ lab8/course/src/kernel/trap/trap.S                 |  87 +++
+ lab8/course/src/kernel/trap/trap_kernel.c          | 156 +++++
+ lab8/course/src/kernel/trap/trap_user.c            |  73 +++
+ lab8/course/src/kernel/trap/type.h                 |  37 ++
+ lab8/course/src/mkfs/mkfs.c                        | 206 +++++++
+ lab8/course/src/mkfs/mkfs.h                        |  93 +++
+ lab8/course/src/user/initcode.c                    |   8 +
+ lab8/course/src/user/sys.h                         |  30 +
+ lab8/course/src/user/syscall_arch.h                |  80 +++
+ lab8/course/src/user/syscall_num.h                 |  21 +
+ lab8/course/user.ld                                |  39 ++
+ lab8/docs/evidence/course-2026-11-29/README.md     |  23 +
+ lab8/docs/evidence/course-2026-11-29/boot-cpu1.log |  82 +++
+ lab8/docs/evidence/course-2026-11-29/boot-cpu2.log |  80 +++
+ .../evidence/course-2026-11-29/dentry-cpu2.log     | 127 ++++
+ .../docs/evidence/course-2026-11-29/edges-cpu2.log |  83 +++
+ .../evidence/course-2026-11-29/inode-data-cpu2.log | 113 ++++
+ .../evidence/course-2026-11-29/inode-life-cpu2.log | 114 ++++
+ lab8/docs/evidence/course-2026-11-29/path-cpu2.log | 100 ++++
+ .../course-2026-11-29/path-remount-cpu2.log        |  62 ++
+ lab8/docs/evidence/course-2026-11-29/summary.txt   |   9 +
+ lab8/tests/edges.inc                               |  38 ++
+ lab8/tests/run-qemu-checks.py                      | 177 ++++++
+ 183 files changed, 17985 insertions(+), 83 deletions(-)
+
+commit 33b4a12bee38498085db3fddda6e8a5c08ad2316
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Mon Nov 23 19:02:24 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Mon Nov 23 19:02:24 2026 +0800
+
+    feat(lab7): implement disk and buffer management
+
+ README.md                                          |  11 +-
+ docs/COURSE_FRAMEWORK.md                           |   3 +
+ docs/COURSE_MATERIALS.md                           |   3 +-
+ docs/ROADMAP.md                                    |   2 +-
+ docs/SYSTEM_FRAMEWORK.md                           |  19 +-
+ lab7/README.md                                     |  93 +---
+ lab7/course/.gitignore                             |   4 +
+ lab7/course/LICENSE                                | 339 +++++++++++++
+ lab7/course/Makefile                               | 187 +++++++
+ lab7/course/README.md                              | 532 ++++++++++++++++++++
+ lab7/course/common.mk                              |  28 ++
+ lab7/course/kernel.ld                              |  59 +++
+ lab7/course/picture/LRU_get_operation.png          | Bin 0 -> 1888286 bytes
+ lab7/course/picture/LRU_put_operation.png          | Bin 0 -> 1606548 bytes
+ lab7/course/picture/test-1.png                     | Bin 0 -> 27060 bytes
+ lab7/course/picture/test-2.png                     | Bin 0 -> 45939 bytes
+ lab7/course/picture/test-3(1).png                  | Bin 0 -> 62340 bytes
+ lab7/course/picture/test-3(2).png                  | Bin 0 -> 66638 bytes
+ lab7/course/registers.xml                          | 129 +++++
+ lab7/course/spec/design.yaml                       |  20 +
+ lab7/course/spec/modules/arch.yaml                 | 173 +++++++
+ lab7/course/spec/modules/boot.yaml                 |  56 +++
+ lab7/course/spec/modules/console.yaml              | 117 +++++
+ lab7/course/spec/modules/lock.yaml                 |  62 +++
+ lab7/course/spec/modules/memory.yaml               | 111 +++++
+ lab7/course/spec/modules/process.yaml              | 149 ++++++
+ lab7/course/spec/modules/sleep-timer.yaml          |  35 ++
+ lab7/course/spec/modules/syscall.yaml              |  98 ++++
+ lab7/course/spec/modules/toolchain.yaml            |  50 ++
+ lab7/course/spec/modules/trap.yaml                 | 133 +++++
+ lab7/course/spec/modules/user.yaml                 |  20 +
+ lab7/course/spec/modules/usertrap.yaml             |  51 ++
+ lab7/course/spec/modules/uvm.yaml                  | 109 +++++
+ lab7/course/spec/patches/lab1.yaml                 |  28 ++
+ lab7/course/spec/patches/lab2.yaml                 |  38 ++
+ lab7/course/spec/patches/lab3.yaml                 |  29 ++
+ lab7/course/spec/patches/lab4.yaml                 |  35 ++
+ lab7/course/spec/patches/lab5.yaml                 | 111 +++++
+ lab7/course/spec/patches/lab6.yaml                 |  20 +
+ lab7/course/src/kernel/arch/method.h               | 184 +++++++
+ lab7/course/src/kernel/arch/mod.h                  |   3 +
+ lab7/course/src/kernel/arch/sbi.c                  |  57 +++
+ lab7/course/src/kernel/arch/type.h                 |  77 +++
+ lab7/course/src/kernel/boot/entry.S                |  63 +++
+ lab7/course/src/kernel/boot/start.c                |  23 +
+ lab7/course/src/kernel/fs/bitmap.c                 | 127 +++++
+ lab7/course/src/kernel/fs/buf.c                    | 182 +++++++
+ lab7/course/src/kernel/fs/fs.c                     |  68 +++
+ lab7/course/src/kernel/fs/method.h                 |  38 ++
+ lab7/course/src/kernel/fs/mod.h                    |   4 +
+ lab7/course/src/kernel/fs/sdio.c                   | 544 +++++++++++++++++++++
+ lab7/course/src/kernel/fs/type.h                   | 394 +++++++++++++++
+ lab7/course/src/kernel/fs/virtio.c                 | 254 ++++++++++
+ lab7/course/src/kernel/lib/cpu.c                   |  23 +
+ lab7/course/src/kernel/lib/method.h                |  28 ++
+ lab7/course/src/kernel/lib/mod.h                   |   5 +
+ lab7/course/src/kernel/lib/print.c                 | 206 ++++++++
+ lab7/course/src/kernel/lib/type.h                  |  56 +++
+ lab7/course/src/kernel/lib/uart.c                  |  82 ++++
+ lab7/course/src/kernel/lib/utils.c                 |  41 ++
+ lab7/course/src/kernel/lock/method.h               |  18 +
+ lab7/course/src/kernel/lock/mod.h                  |   5 +
+ lab7/course/src/kernel/lock/sleeplock.c            |  48 ++
+ lab7/course/src/kernel/lock/spinlock.c             |  69 +++
+ lab7/course/src/kernel/lock/type.h                 |  19 +
+ lab7/course/src/kernel/main.c                      |  74 +++
+ lab7/course/src/kernel/mem/kvm.c                   | 254 ++++++++++
+ lab7/course/src/kernel/mem/method.h                |  39 ++
+ lab7/course/src/kernel/mem/mmap.c                  |  93 ++++
+ lab7/course/src/kernel/mem/mod.h                   |   6 +
+ lab7/course/src/kernel/mem/pmem.c                  | 111 +++++
+ lab7/course/src/kernel/mem/type.h                  | 170 +++++++
+ lab7/course/src/kernel/mem/uvm.c                   | 539 ++++++++++++++++++++
+ lab7/course/src/kernel/proc/method.h               |  18 +
+ lab7/course/src/kernel/proc/mod.h                  |   5 +
+ lab7/course/src/kernel/proc/proc.c                 | 478 ++++++++++++++++++
+ lab7/course/src/kernel/proc/swtch.S                |  40 ++
+ lab7/course/src/kernel/proc/type.h                 | 124 +++++
+ lab7/course/src/kernel/syscall/method.h            |  30 ++
+ lab7/course/src/kernel/syscall/mod.h               |   6 +
+ lab7/course/src/kernel/syscall/syscall.c           |  99 ++++
+ lab7/course/src/kernel/syscall/sysfunc.c           | 333 +++++++++++++
+ lab7/course/src/kernel/syscall/type.h              |  31 ++
+ lab7/course/src/kernel/trap/method.h               |  29 ++
+ lab7/course/src/kernel/trap/mod.h                  |   9 +
+ lab7/course/src/kernel/trap/plic.c                 |  46 ++
+ lab7/course/src/kernel/trap/timer.c                |  58 +++
+ lab7/course/src/kernel/trap/trampoline.S           | 133 +++++
+ lab7/course/src/kernel/trap/trap.S                 |  87 ++++
+ lab7/course/src/kernel/trap/trap_kernel.c          | 156 ++++++
+ lab7/course/src/kernel/trap/trap_user.c            |  73 +++
+ lab7/course/src/kernel/trap/type.h                 |  37 ++
+ lab7/course/src/mkfs/mkfs.c                        | 112 +++++
+ lab7/course/src/mkfs/mkfs.h                        |  52 ++
+ lab7/course/src/user/initcode.c                    | 137 ++++++
+ lab7/course/src/user/sys.h                         |  30 ++
+ lab7/course/src/user/syscall_arch.h                |  80 +++
+ lab7/course/src/user/syscall_num.h                 |  21 +
+ lab7/course/user.ld                                |  39 ++
+ lab7/docs/evidence/course-2026-11-23/README.md     |  20 +
+ .../evidence/course-2026-11-23/bitmap-cpu2.log     |  89 ++++
+ .../evidence/course-2026-11-23/buffer-cpu2.log     | 160 ++++++
+ .../evidence/course-2026-11-23/guards-cpu2.log     |  74 +++
+ lab7/docs/evidence/course-2026-11-23/summary.txt   |   7 +
+ .../evidence/course-2026-11-23/superblock-cpu1.log |  73 +++
+ .../evidence/course-2026-11-23/superblock-cpu2.log |  74 +++
+ .../course-2026-11-23/truncated-disk-cpu2.log      |  63 +++
+ lab7/tests/guards.c                                |  72 +++
+ lab7/tests/run-qemu-checks.py                      | 184 +++++++
+ 109 files changed, 9760 insertions(+), 77 deletions(-)
+
+commit 291fe86febcd5b27b9fdda88b125b8e9fb4bab56
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Tue Nov 10 20:09:00 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Tue Nov 10 20:09:00 2026 +0800
+
+    fix: preserve overlapping memory copies in course labs
+
+ README.md                                          |  2 +
+ docs/SYSTEM_FRAMEWORK.md                           |  2 +
+ docs/evidence/memmove-2026-11-10/README.md         | 41 +++++++++++
+ docs/evidence/memmove-2026-11-10/after.log         | 11 +++
+ docs/evidence/memmove-2026-11-10/before.log        | 11 +++
+ .../evidence/memmove-2026-11-10/lab123-summary.log |  3 +
+ .../memmove-2026-11-10/lab123/lab1-build.log       |  9 +++
+ .../memmove-2026-11-10/lab123/lab1-extra-hart.log  |  3 +
+ .../memmove-2026-11-10/lab123/lab1-runtime.log     | 46 +++++++++++++
+ .../memmove-2026-11-10/lab123/lab1-test-build.log  |  3 +
+ .../memmove-2026-11-10/lab123/lab2-build.log       | 12 ++++
+ .../memmove-2026-11-10/lab123/lab2-clean-build.log | 13 ++++
+ .../memmove-2026-11-10/lab123/lab2-clean.log       |  1 +
+ .../memmove-2026-11-10/lab123/lab2-default.log     |  8 +++
+ .../lab123/lab2-invalid-cpus.log                   |  1 +
+ .../lab123/lab2-parallel-build.log                 | 12 ++++
+ .../memmove-2026-11-10/lab123/lab2-patch.log       |  3 +
+ .../memmove-2026-11-10/lab123/lab2-runtime.log     | 27 ++++++++
+ .../memmove-2026-11-10/lab123/lab2-test-build.log  |  4 ++
+ .../memmove-2026-11-10/lab123/lab3-build.log       | 16 +++++
+ .../memmove-2026-11-10/lab123/lab3-clean-build.log | 17 +++++
+ .../memmove-2026-11-10/lab123/lab3-clean.log       |  1 +
+ .../memmove-2026-11-10/lab123/lab3-default.log     |  8 +++
+ .../lab123/lab3-invalid-cpus.log                   |  1 +
+ .../lab123/lab3-parallel-build.log                 | 16 +++++
+ .../memmove-2026-11-10/lab123/lab3-patch.log       |  4 ++
+ .../memmove-2026-11-10/lab123/lab3-runtime.log     | 29 ++++++++
+ .../memmove-2026-11-10/lab123/lab3-test-build.log  |  5 ++
+ docs/evidence/memmove-2026-11-10/lab4-summary.log  |  2 +
+ .../memmove-2026-11-10/lab4/fault-runtime.log      | 29 ++++++++
+ .../memmove-2026-11-10/lab4/test-runtime.log       | 29 ++++++++
+ docs/evidence/memmove-2026-11-10/lab5-host.log     |  5 ++
+ docs/evidence/memmove-2026-11-10/lab5-summary.log  |  3 +
+ .../memmove-2026-11-10/lab5/baseline-build.log     | 29 ++++++++
+ .../memmove-2026-11-10/lab5/baseline-runtime.log   | 28 ++++++++
+ .../memmove-2026-11-10/lab5/codefault-build.log    | 29 ++++++++
+ .../memmove-2026-11-10/lab5/codefault-runtime.log  | 28 ++++++++
+ .../memmove-2026-11-10/lab5/usercheck-build.log    | 29 ++++++++
+ .../memmove-2026-11-10/lab5/usercheck-runtime.log  | 28 ++++++++
+ docs/evidence/memmove-2026-11-10/lab6-host.log     |  6 ++
+ docs/evidence/memmove-2026-11-10/lab6-summary.log  | 17 +++++
+ .../memmove-2026-11-10/lab6/baseline-build.log     | 30 ++++++++
+ .../lab6/baseline-cpu1-build.log                   | 30 ++++++++
+ .../lab6/baseline-cpu1-runtime.log                 | 26 +++++++
+ .../memmove-2026-11-10/lab6/baseline-runtime.log   | 27 ++++++++
+ .../memmove-2026-11-10/lab6/codefault-build.log    | 30 ++++++++
+ .../memmove-2026-11-10/lab6/codefault-runtime.log  | 26 +++++++
+ .../memmove-2026-11-10/lab6/copy-build.log         | 30 ++++++++
+ .../memmove-2026-11-10/lab6/copy-runtime.log       | 26 +++++++
+ .../memmove-2026-11-10/lab6/failfork-build.log     | 30 ++++++++
+ .../memmove-2026-11-10/lab6/failfork-runtime.log   | 25 +++++++
+ .../memmove-2026-11-10/lab6/fault-build.log        | 30 ++++++++
+ .../memmove-2026-11-10/lab6/fault-runtime.log      | 26 +++++++
+ .../memmove-2026-11-10/lab6/fork-build.log         | 30 ++++++++
+ .../memmove-2026-11-10/lab6/fork-runtime.log       | 32 +++++++++
+ .../memmove-2026-11-10/lab6/limit-build.log        | 30 ++++++++
+ .../memmove-2026-11-10/lab6/limit-runtime.log      | 26 +++++++
+ .../memmove-2026-11-10/lab6/lock-build.log         | 31 +++++++++
+ .../memmove-2026-11-10/lab6/lock-runtime.log       | 28 ++++++++
+ .../memmove-2026-11-10/lab6/ownership-build.log    | 30 ++++++++
+ .../memmove-2026-11-10/lab6/ownership-runtime.log  | 33 +++++++++
+ .../memmove-2026-11-10/lab6/preempt-build.log      | 30 ++++++++
+ .../memmove-2026-11-10/lab6/preempt-runtime.log    | 28 ++++++++
+ .../memmove-2026-11-10/lab6/sleep-build.log        | 30 ++++++++
+ .../memmove-2026-11-10/lab6/sleep-runtime.log      | 28 ++++++++
+ .../memmove-2026-11-10/lab6/sleepticks-build.log   | 30 ++++++++
+ .../memmove-2026-11-10/lab6/sleepticks-runtime.log | 29 ++++++++
+ .../memmove-2026-11-10/lab6/uart-build.log         | 30 ++++++++
+ .../memmove-2026-11-10/lab6/uart-runtime.log       | 28 ++++++++
+ .../memmove-2026-11-10/lab6/user-memory-build.log  | 30 ++++++++
+ .../lab6/user-memory-runtime.log                   | 26 +++++++
+ .../memmove-2026-11-10/lab6/wait-build.log         | 30 ++++++++
+ .../memmove-2026-11-10/lab6/wait-runtime.log       | 26 +++++++
+ .../memmove-2026-11-10/lab6/waitretry-build.log    | 30 ++++++++
+ .../memmove-2026-11-10/lab6/waitretry-runtime.log  | 26 +++++++
+ docs/evidence/memmove-2026-11-10/rv64-summary.log  |  5 ++
+ .../memmove-2026-11-10/rv64/lab2-build.log         | 12 ++++
+ .../memmove-2026-11-10/rv64/lab2-runtime.log       | 24 +++++++
+ .../memmove-2026-11-10/rv64/lab3-build.log         | 16 +++++
+ .../memmove-2026-11-10/rv64/lab3-runtime.log       | 24 +++++++
+ .../memmove-2026-11-10/rv64/lab4-build.log         | 25 +++++++
+ .../memmove-2026-11-10/rv64/lab4-runtime.log       | 24 +++++++
+ .../memmove-2026-11-10/rv64/lab5-build.log         | 29 ++++++++
+ .../memmove-2026-11-10/rv64/lab5-runtime.log       | 24 +++++++
+ .../memmove-2026-11-10/rv64/lab6-build.log         | 30 ++++++++
+ .../memmove-2026-11-10/rv64/lab6-runtime.log       | 25 +++++++
+ docs/evidence/memmove-2026-11-10/sanitizers.log    | 11 +++
+ lab2/course/src/kernel/lib/utils.c                 | 25 ++++---
+ lab3/course/src/kernel/lib/utils.c                 | 25 ++++---
+ lab4/course/src/kernel/lib/utils.c                 | 25 ++++---
+ lab5/course/src/kernel/lib/utils.c                 | 25 ++++---
+ lab6/course/src/kernel/lib/utils.c                 | 25 ++++---
+ lab6/course/tests/README.md                        |  2 +
+ scripts/check-course-memmove-qemu.py               | 67 ++++++++++++++++++
+ scripts/check-course-memmove.py                    | 36 ++++++++++
+ scripts/tests/memmove_host.c                       | 79 ++++++++++++++++++++++
+ scripts/tests/memmove_kernel.h                     | 27 ++++++++
+ 97 files changed, 2088 insertions(+), 45 deletions(-)
+
+commit b906404f20b8c4b54f3a97c82d68367a4846c26e
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Mon Nov 9 15:05:31 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Mon Nov 9 15:05:31 2026 +0800
+
+    docs: document course system and improve toolchain checks
+
+ ARCHITECTURE.md                                    |   2 +
+ README.md                                          |  45 ++++
+ docs/SYSTEM_FRAMEWORK.md                           | 261 +++++++++++++++++++++
+ docs/evidence/toolchain-2026-11-09/README.md       |  14 ++
+ .../evidence/toolchain-2026-11-09/layout-check.log |  15 ++
+ docs/evidence/toolchain-2026-11-09/recheck.py      |  32 +++
+ lab6/docs/evidence/course-2026-11-05/README.md     |   6 +-
+ scripts/check-course-user-layout.py                |  19 +-
+ 8 files changed, 391 insertions(+), 3 deletions(-)
+
+commit 47cbad78893cac17712d620f0f3b8c2d1a565b91
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Thu Nov 5 18:47:02 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Thu Nov 5 18:47:02 2026 +0800
+
+    feat: complete course lab 4 through 6 QEMU foundations
+
+ README.md                                          | 261 +++--------
+ docs/COURSE_FRAMEWORK.md                           |   6 +-
+ lab1/course/Makefile                               |  15 +-
+ lab1/course/src/kernel/boot/entry.S                |   6 +-
+ lab1/docs/evidence/course-2026-11-04/README.md     |   4 +-
+ lab1/docs/evidence/recheck-2026-11-04/README.md    |  11 +
+ lab1/docs/evidence/recheck-2026-11-04/build.log    |   9 +
+ .../evidence/recheck-2026-11-04/extra-hart.log     |   3 +
+ lab1/docs/evidence/recheck-2026-11-04/gdb-qemu.log |   8 +
+ .../evidence/recheck-2026-11-04/gdb-recheck.py     |  39 ++
+ lab1/docs/evidence/recheck-2026-11-04/gdb.log      |   7 +
+ .../evidence/recheck-2026-11-04/run-recheck.py     | 112 +++++
+ lab1/docs/evidence/recheck-2026-11-04/runtime.log  |  46 ++
+ .../evidence/recheck-2026-11-04/test-build.log     |   3 +
+ lab2/course/Makefile                               |  31 +-
+ lab2/docs/evidence/course-2026-11-04/README.md     |   2 +-
+ lab2/docs/evidence/recheck-2026-11-04/README.md    |   9 +
+ lab2/docs/evidence/recheck-2026-11-04/build.log    |  12 +
+ .../evidence/recheck-2026-11-04/clean-build.log    |  13 +
+ lab2/docs/evidence/recheck-2026-11-04/default.log  |   8 +
+ lab2/docs/evidence/recheck-2026-11-04/gdb-qemu.log |  25 +
+ lab2/docs/evidence/recheck-2026-11-04/gdb.log      |   7 +
+ .../evidence/recheck-2026-11-04/invalid-cpus.log   |   1 +
+ .../evidence/recheck-2026-11-04/parallel-build.log |  12 +
+ lab2/docs/evidence/recheck-2026-11-04/runtime.log  |  27 ++
+ .../evidence/recheck-2026-11-04/test-build.log     |   4 +
+ lab3/course/Makefile                               |  29 +-
+ lab3/docs/evidence/course-2026-11-04/README.md     |   2 +
+ lab3/docs/evidence/recheck-2026-11-04/README.md    |   9 +
+ lab3/docs/evidence/recheck-2026-11-04/build.log    |  16 +
+ .../evidence/recheck-2026-11-04/clean-build.log    |  17 +
+ lab3/docs/evidence/recheck-2026-11-04/default.log  |   8 +
+ lab3/docs/evidence/recheck-2026-11-04/gdb-qemu.log |  25 +
+ lab3/docs/evidence/recheck-2026-11-04/gdb.log      |   8 +
+ .../evidence/recheck-2026-11-04/invalid-cpus.log   |   1 +
+ .../evidence/recheck-2026-11-04/parallel-build.log |  16 +
+ lab3/docs/evidence/recheck-2026-11-04/runtime.log  |  29 ++
+ .../evidence/recheck-2026-11-04/test-build.log     |   5 +
+ lab4/README.md                                     |   2 +
+ lab4/course/Makefile                               |  21 +-
+ lab4/course/spec/modules/process.yaml              |  14 +-
+ lab4/course/spec/modules/usertrap.yaml             |  15 +-
+ lab4/course/src/kernel/boot/entry.S                |   3 +
+ lab4/course/src/kernel/boot/start.c                |  13 +-
+ lab4/course/src/kernel/lib/cpu.c                   |  13 +-
+ lab4/course/src/kernel/lib/print.c                 |  47 +-
+ lab4/course/src/kernel/lib/type.h                  |   4 +-
+ lab4/course/src/kernel/lib/uart.c                  |  14 +-
+ lab4/course/src/kernel/lock/spinlock.c             |  17 +
+ lab4/course/src/kernel/main.c                      |  67 ++-
+ lab4/course/src/kernel/mem/kvm.c                   | 269 ++++++++---
+ lab4/course/src/kernel/mem/method.h                |   4 +-
+ lab4/course/src/kernel/mem/pmem.c                  | 104 ++++-
+ lab4/course/src/kernel/mem/type.h                  |   6 +
+ lab4/course/src/kernel/proc/proc.c                 |  59 ++-
+ lab4/course/src/kernel/trap/plic.c                 |  10 +-
+ lab4/course/src/kernel/trap/timer.c                |  13 +-
+ lab4/course/src/kernel/trap/trap.S                 |   4 +-
+ lab4/course/src/kernel/trap/trap_kernel.c          |  47 +-
+ lab4/course/src/kernel/trap/trap_user.c            |  45 +-
+ lab4/docs/evidence/course-2026-11-05/README.md     |  33 ++
+ lab4/docs/evidence/course-2026-11-05/build.log     |  25 +
+ .../docs/evidence/course-2026-11-05/code-write.log |  28 ++
+ .../evidence/course-2026-11-05/fault-build.log     |  25 +
+ .../evidence/course-2026-11-05/fault-only.patch    |  23 +
+ .../evidence/course-2026-11-05/fault-runtime.log   |  29 ++
+ lab4/docs/evidence/course-2026-11-05/gdb-qemu.log  |  24 +
+ .../docs/evidence/course-2026-11-05/gdb-recheck.py |  36 ++
+ lab4/docs/evidence/course-2026-11-05/gdb.log       |   7 +
+ lab4/docs/evidence/course-2026-11-05/oom-check.py  | 101 +++++
+ .../evidence/course-2026-11-05/oom-runtime.log     |  10 +
+ .../evidence/course-2026-11-05/protection-check.py |  61 +++
+ .../docs/evidence/course-2026-11-05/run-recheck.py |  74 +++
+ lab4/docs/evidence/course-2026-11-05/runtime.log   |  27 ++
+ .../docs/evidence/course-2026-11-05/stack-exec.log |  28 ++
+ .../docs/evidence/course-2026-11-05/test-build.log |  25 +
+ .../evidence/course-2026-11-05/test-only.patch     |  11 +
+ .../evidence/course-2026-11-05/test-runtime.log    |  29 ++
+ .../evidence/course-2026-11-05/trapframe-read.log  |  28 ++
+ lab4/docs/evidence/course-2026-11-05/uart-read.log |  28 ++
+ lab5/README.md                                     |   2 +
+ lab5/course/Makefile                               |  19 +-
+ lab5/course/src/kernel/boot/start.c                |  11 +-
+ lab5/course/src/kernel/lib/print.c                 | 133 +++++-
+ lab5/course/src/kernel/lib/uart.c                  |   7 +-
+ lab5/course/src/kernel/lock/spinlock.c             |  17 +
+ lab5/course/src/kernel/main.c                      |  69 +--
+ lab5/course/src/kernel/mem/kvm.c                   | 270 ++++++++---
+ lab5/course/src/kernel/mem/method.h                |  18 +-
+ lab5/course/src/kernel/mem/mmap.c                  |  37 +-
+ lab5/course/src/kernel/mem/pmem.c                  | 104 ++++-
+ lab5/course/src/kernel/mem/type.h                  |   1 +
+ lab5/course/src/kernel/mem/uvm.c                   | 503 ++++++++++++++++++---
+ lab5/course/src/kernel/proc/proc.c                 |  63 ++-
+ lab5/course/src/kernel/syscall/method.h            |   4 +-
+ lab5/course/src/kernel/syscall/syscall.c           |  14 +-
+ lab5/course/src/kernel/syscall/sysfunc.c           | 113 +++--
+ lab5/course/src/kernel/syscall/type.h              |   6 +-
+ lab5/course/src/kernel/trap/timer.c                |  15 +-
+ lab5/course/src/kernel/trap/trap.S                 |   4 +-
+ lab5/course/src/kernel/trap/trap_kernel.c          |  48 +-
+ lab5/course/src/kernel/trap/trap_user.c            |  51 ++-
+ lab5/course/src/user/initcode.c                    |  26 +-
+ lab5/course/src/user/syscall_num.h                 |   4 +-
+ lab5/course/tests/kvm_host.c                       | 229 ++++++++++
+ lab5/course/tests/mmap_nodes_host.c                | 112 +++++
+ lab5/course/tests/pmem_host.c                      |  39 ++
+ lab5/course/tests/run-host.sh                      |  22 +
+ lab5/course/tests/uvm_copy_host.c                  |  81 ++++
+ lab5/course/tests/uvm_regions_host.c               | 269 +++++++++++
+ lab5/course/user.ld                                |  11 +-
+ lab5/docs/evidence/course-2026-11-05/README.md     |  23 +
+ .../evidence/course-2026-11-05/baseline-build.log  |  29 ++
+ .../course-2026-11-05/baseline-runtime.log         |  28 ++
+ .../evidence/course-2026-11-05/codefault-build.log |  29 ++
+ .../course-2026-11-05/codefault-runtime.log        |  28 ++
+ lab5/docs/evidence/course-2026-11-05/codefault.c   |   2 +
+ .../evidence/course-2026-11-05/float-tests.log     |  16 +
+ lab5/docs/evidence/course-2026-11-05/gdb-qemu.log  |  24 +
+ lab5/docs/evidence/course-2026-11-05/gdb.log       |   7 +
+ .../docs/evidence/course-2026-11-05/host-tests.log |   5 +
+ .../evidence/course-2026-11-05/run-qemu-checks.py  |  57 +++
+ lab5/docs/evidence/course-2026-11-05/summary.txt   |   3 +
+ .../evidence/course-2026-11-05/user-layout.log     |   6 +
+ .../evidence/course-2026-11-05/usercheck-build.log |  29 ++
+ .../course-2026-11-05/usercheck-runtime.log        |  28 ++
+ lab5/docs/evidence/course-2026-11-05/usercheck.c   |  35 ++
+ lab6/README.md                                     |   8 +-
+ lab6/course/Makefile                               |  29 +-
+ lab6/course/src/kernel/arch/type.h                 |   2 +
+ lab6/course/src/kernel/boot/start.c                |  12 +-
+ lab6/course/src/kernel/lib/cpu.c                   |  17 +-
+ lab6/course/src/kernel/lib/print.c                 | 133 +++++-
+ lab6/course/src/kernel/lib/uart.c                  |   7 +-
+ lab6/course/src/kernel/lock/sleeplock.c            |  29 +-
+ lab6/course/src/kernel/lock/spinlock.c             |  17 +
+ lab6/course/src/kernel/main.c                      |  20 +-
+ lab6/course/src/kernel/mem/kvm.c                   | 270 ++++++++---
+ lab6/course/src/kernel/mem/method.h                |  18 +-
+ lab6/course/src/kernel/mem/mmap.c                  |  57 ++-
+ lab6/course/src/kernel/mem/pmem.c                  | 104 ++++-
+ lab6/course/src/kernel/mem/type.h                  |   1 +
+ lab6/course/src/kernel/mem/uvm.c                   | 503 ++++++++++++++++++---
+ lab6/course/src/kernel/proc/proc.c                 | 309 ++++++++++++-
+ lab6/course/src/kernel/proc/type.h                 |   2 +
+ lab6/course/src/kernel/syscall/method.h            |   4 +-
+ lab6/course/src/kernel/syscall/syscall.c           |  14 +-
+ lab6/course/src/kernel/syscall/sysfunc.c           |  62 ++-
+ lab6/course/src/kernel/trap/timer.c                |  22 +-
+ lab6/course/src/kernel/trap/trap.S                 |   2 +-
+ lab6/course/src/kernel/trap/trap_kernel.c          |  42 +-
+ lab6/course/src/kernel/trap/trap_user.c            |  50 +-
+ lab6/course/tests/README.md                        |   7 +
+ lab6/course/tests/kvm_host.c                       | 229 ++++++++++
+ lab6/course/tests/mmap_nodes_host.c                | 111 +++++
+ lab6/course/tests/pmem_host.c                      |  39 ++
+ lab6/course/tests/printf_float/entry.S             |  13 +
+ lab6/course/tests/printf_float/host_print.c        |   3 +
+ lab6/course/tests/printf_float/host_test.c         |  27 ++
+ lab6/course/tests/printf_float/linker.ld           |   3 +
+ lab6/course/tests/printf_float/probe.S             |  26 ++
+ lab6/course/tests/printf_float/riscv_test.c        |  35 ++
+ lab6/course/tests/printf_float/run.py              |  70 +++
+ lab6/course/tests/run-host.sh                      |  24 +
+ lab6/course/tests/sleeplock_host.c                 |  61 +++
+ lab6/course/tests/uvm_copy_host.c                  |  81 ++++
+ lab6/course/tests/uvm_regions_host.c               | 269 +++++++++++
+ lab6/course/user.ld                                |  11 +-
+ lab6/docs/evidence/course-2026-11-05/README.md     |  31 ++
+ .../evidence/course-2026-11-05/baseline-build.log  |  30 ++
+ .../course-2026-11-05/baseline-cpu1-build.log      |  30 ++
+ .../course-2026-11-05/baseline-cpu1-runtime.log    |  26 ++
+ .../course-2026-11-05/baseline-runtime.log         |  27 ++
+ .../evidence/course-2026-11-05/codefault-build.log |  30 ++
+ .../course-2026-11-05/codefault-runtime.log        |  26 ++
+ lab6/docs/evidence/course-2026-11-05/codefault.c   |   2 +
+ .../docs/evidence/course-2026-11-05/copy-build.log |  30 ++
+ .../evidence/course-2026-11-05/copy-runtime.log    |  26 ++
+ lab6/docs/evidence/course-2026-11-05/copy.c        |   2 +
+ .../evidence/course-2026-11-05/failfork-build.log  |  30 ++
+ .../course-2026-11-05/failfork-runtime.log         |  25 +
+ lab6/docs/evidence/course-2026-11-05/failfork.c    |   2 +
+ .../docs/evidence/course-2026-11-05/failfork.patch |  41 ++
+ .../evidence/course-2026-11-05/fault-build.log     |  30 ++
+ .../evidence/course-2026-11-05/fault-runtime.log   |  26 ++
+ lab6/docs/evidence/course-2026-11-05/fault.c       |   2 +
+ .../evidence/course-2026-11-05/float-tests.log     |  16 +
+ .../docs/evidence/course-2026-11-05/fork-build.log |  30 ++
+ .../evidence/course-2026-11-05/fork-runtime.log    |  32 ++
+ lab6/docs/evidence/course-2026-11-05/fork.c        |   2 +
+ lab6/docs/evidence/course-2026-11-05/gdb-qemu.log  |  25 +
+ lab6/docs/evidence/course-2026-11-05/gdb.log       |   7 +
+ .../docs/evidence/course-2026-11-05/host-tests.log |   6 +
+ .../evidence/course-2026-11-05/limit-build.log     |  30 ++
+ .../evidence/course-2026-11-05/limit-runtime.log   |  26 ++
+ lab6/docs/evidence/course-2026-11-05/limit.c       |   2 +
+ .../docs/evidence/course-2026-11-05/lock-build.log |  31 ++
+ .../evidence/course-2026-11-05/lock-runtime.log    |  28 ++
+ lab6/docs/evidence/course-2026-11-05/lock.c        |   2 +
+ lab6/docs/evidence/course-2026-11-05/lock.patch    |  78 ++++
+ .../evidence/course-2026-11-05/ownership-build.log |  30 ++
+ .../course-2026-11-05/ownership-runtime.log        |  33 ++
+ .../evidence/course-2026-11-05/ownership.patch     |  45 ++
+ .../evidence/course-2026-11-05/preempt-build.log   |  30 ++
+ .../evidence/course-2026-11-05/preempt-runtime.log |  28 ++
+ lab6/docs/evidence/course-2026-11-05/preempt.c     |   2 +
+ lab6/docs/evidence/course-2026-11-05/preempt.patch |  13 +
+ .../evidence/course-2026-11-05/run-qemu-checks.py  | 106 +++++
+ .../evidence/course-2026-11-05/sleep-build.log     |  30 ++
+ .../evidence/course-2026-11-05/sleep-runtime.log   |  28 ++
+ lab6/docs/evidence/course-2026-11-05/sleep.c       |   2 +
+ .../course-2026-11-05/sleepticks-build.log         |  30 ++
+ .../course-2026-11-05/sleepticks-runtime.log       |  29 ++
+ .../evidence/course-2026-11-05/sleepticks.patch    |  10 +
+ lab6/docs/evidence/course-2026-11-05/summary.txt   |  17 +
+ .../docs/evidence/course-2026-11-05/uart-build.log |  30 ++
+ .../evidence/course-2026-11-05/uart-runtime.log    |  28 ++
+ lab6/docs/evidence/course-2026-11-05/uart.patch    |  10 +
+ .../evidence/course-2026-11-05/user-layout.log     |   6 +
+ .../course-2026-11-05/user-memory-build.log        |  30 ++
+ .../course-2026-11-05/user-memory-runtime.log      |  26 ++
+ lab6/docs/evidence/course-2026-11-05/user-memory.c |  19 +
+ .../docs/evidence/course-2026-11-05/wait-build.log |  30 ++
+ .../evidence/course-2026-11-05/wait-runtime.log    |  26 ++
+ lab6/docs/evidence/course-2026-11-05/wait.c        |   2 +
+ .../evidence/course-2026-11-05/waitretry-build.log |  30 ++
+ .../course-2026-11-05/waitretry-runtime.log        |  26 ++
+ lab6/docs/evidence/course-2026-11-05/waitretry.c   |   2 +
+ scripts/check-course-user-layout.py                |  29 ++
+ 229 files changed, 8248 insertions(+), 893 deletions(-)
+
+commit 81e71abc01b361842a2f9df55f73b7f611daa187
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Wed Nov 4 19:24:59 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Wed Nov 4 19:24:59 2026 +0800
+
+    feat: adopt course frameworks for labs 1 through 6
+
+ README.md                                          | 277 +++++---
+ docs/COURSE_FRAMEWORK.md                           |  26 +
+ lab1/course/.gitignore                             |   1 +
+ lab1/course/LICENSE                                | 339 ++++++++++
+ lab1/course/Makefile                               |  88 +++
+ lab1/course/README.md                              | 230 +++++++
+ lab1/course/common.mk                              |  26 +
+ lab1/course/kernel.ld                              |  42 ++
+ lab1/course/pictures/01.png                        | Bin 0 -> 53228 bytes
+ lab1/course/registers.xml                          | 129 ++++
+ lab1/course/src/kernel/arch/method.h               | 271 ++++++++
+ lab1/course/src/kernel/arch/mod.h                  |   3 +
+ lab1/course/src/kernel/arch/type.h                 |  50 ++
+ lab1/course/src/kernel/boot/entry.S                |  20 +
+ lab1/course/src/kernel/boot/start.c                |  32 +
+ lab1/course/src/kernel/lib/cpu.c                   |  15 +
+ lab1/course/src/kernel/lib/method.h                |  20 +
+ lab1/course/src/kernel/lib/mod.h                   |   4 +
+ lab1/course/src/kernel/lib/print.c                 | 122 ++++
+ lab1/course/src/kernel/lib/type.h                  |  39 ++
+ lab1/course/src/kernel/lib/uart.c                  |  72 +++
+ lab1/course/src/kernel/lock/method.h               |  11 +
+ lab1/course/src/kernel/lock/mod.h                  |   5 +
+ lab1/course/src/kernel/lock/spinlock.c             |  69 ++
+ lab1/course/src/kernel/lock/type.h                 |  10 +
+ lab1/course/src/kernel/main.c                      |  19 +
+ lab1/docs/evidence/course-2026-11-04/README.md     |  17 +
+ .../evidence/course-2026-11-04/boot-runtime.log    |   3 +
+ lab1/docs/evidence/course-2026-11-04/build.log     |  10 +
+ .../evidence/course-2026-11-04/invalid-cpu.log     |   1 +
+ .../evidence/course-2026-11-04/lock-runtime.log    |  46 ++
+ lab1/docs/evidence/course-2026-11-04/main-locked.c |  59 ++
+ .../evidence/course-2026-11-04/main-unlocked.c     |  57 ++
+ .../evidence/course-2026-11-04/panic-bad-pop.log   |   3 +
+ .../docs/evidence/course-2026-11-04/panic-probe.py |  25 +
+ .../evidence/course-2026-11-04/panic-recursive.log |   2 +
+ .../course-2026-11-04/unlocked-runtime.log         |  46 ++
+ lab2/course/.gitignore                             |   1 +
+ lab2/course/LICENSE                                | 339 ++++++++++
+ lab2/course/Makefile                               |  87 +++
+ lab2/course/README.md                              | 577 +++++++++++++++++
+ lab2/course/common.mk                              |  27 +
+ lab2/course/kernel.ld                              |  53 ++
+ lab2/course/pictures/01.png                        | Bin 0 -> 57842 bytes
+ lab2/course/pictures/02.png                        | Bin 0 -> 173396 bytes
+ lab2/course/pictures/03.png                        | Bin 0 -> 87412 bytes
+ lab2/course/pictures/04.png                        | Bin 0 -> 120347 bytes
+ lab2/course/pictures/05.png                        | Bin 0 -> 210981 bytes
+ lab2/course/registers.xml                          | 129 ++++
+ lab2/course/src/kernel/arch/method.h               | 180 ++++++
+ lab2/course/src/kernel/arch/mod.h                  |   3 +
+ lab2/course/src/kernel/arch/sbi.c                  |  29 +
+ lab2/course/src/kernel/arch/type.h                 |  54 ++
+ lab2/course/src/kernel/boot/entry.S                |  22 +
+ lab2/course/src/kernel/boot/start.c                |  21 +
+ lab2/course/src/kernel/lib/cpu.c                   |  15 +
+ lab2/course/src/kernel/lib/method.h                |  26 +
+ lab2/course/src/kernel/lib/mod.h                   |   4 +
+ lab2/course/src/kernel/lib/print.c                 | 122 ++++
+ lab2/course/src/kernel/lib/type.h                  |  39 ++
+ lab2/course/src/kernel/lib/uart.c                  |  72 +++
+ lab2/course/src/kernel/lib/utils.c                 |  34 +
+ lab2/course/src/kernel/lock/method.h               |  11 +
+ lab2/course/src/kernel/lock/mod.h                  |   5 +
+ lab2/course/src/kernel/lock/spinlock.c             |  69 ++
+ lab2/course/src/kernel/lock/type.h                 |  10 +
+ lab2/course/src/kernel/main.c                      |  36 ++
+ lab2/course/src/kernel/mem/kvm.c                   | 156 +++++
+ lab2/course/src/kernel/mem/method.h                |  16 +
+ lab2/course/src/kernel/mem/mod.h                   |   6 +
+ lab2/course/src/kernel/mem/pmem.c                  |  63 ++
+ lab2/course/src/kernel/mem/type.h                  | 126 ++++
+ lab2/course/src/kernel/trap/method.h               |   1 +
+ lab2/course/src/kernel/trap/mod.h                  |   3 +
+ lab2/course/src/kernel/trap/type.h                 |  14 +
+ lab2/docs/evidence/course-2026-11-04/README.md     |  33 +
+ .../evidence/course-2026-11-04/boot-runtime.log    |  25 +
+ lab2/docs/evidence/course-2026-11-04/build.log     |  12 +
+ .../evidence/course-2026-11-04/kernel-build.log    |  12 +
+ .../evidence/course-2026-11-04/kernel-runtime.log  |  28 +
+ .../course-2026-11-04/kernel-test-only.patch       |  73 +++
+ .../docs/evidence/course-2026-11-04/test-build.log |  13 +
+ .../evidence/course-2026-11-04/test-only.patch     | 105 +++
+ .../evidence/course-2026-11-04/test-runtime.log    |  27 +
+ .../docs/evidence/course-2026-11-04/user-build.log |  12 +
+ .../evidence/course-2026-11-04/user-runtime.log    |  28 +
+ .../course-2026-11-04/user-test-only.patch         |  73 +++
+ lab3/course/.DS_Store                              | Bin 0 -> 6148 bytes
+ lab3/course/.gitignore                             |   1 +
+ lab3/course/LICENSE                                | 339 ++++++++++
+ lab3/course/Makefile                               | 104 +++
+ lab3/course/README.md                              | 225 +++++++
+ lab3/course/common.mk                              |  27 +
+ lab3/course/kernel.ld                              |  53 ++
+ lab3/course/pictures/01.png                        | Bin 0 -> 182450 bytes
+ lab3/course/pictures/03.png                        | Bin 0 -> 35770 bytes
+ lab3/course/pictures/04.png                        | Bin 0 -> 39851 bytes
+ lab3/course/pictures/05.png                        | Bin 0 -> 14584 bytes
+ lab3/course/registers.xml                          | 129 ++++
+ lab3/course/src/kernel/arch/method.h               | 181 ++++++
+ lab3/course/src/kernel/arch/mod.h                  |   3 +
+ lab3/course/src/kernel/arch/sbi.c                  |  37 ++
+ lab3/course/src/kernel/arch/type.h                 |  58 ++
+ lab3/course/src/kernel/boot/entry.S                |  22 +
+ lab3/course/src/kernel/boot/start.c                |  21 +
+ lab3/course/src/kernel/lib/cpu.c                   |  15 +
+ lab3/course/src/kernel/lib/method.h                |  26 +
+ lab3/course/src/kernel/lib/mod.h                   |   5 +
+ lab3/course/src/kernel/lib/print.c                 | 122 ++++
+ lab3/course/src/kernel/lib/type.h                  |  39 ++
+ lab3/course/src/kernel/lib/uart.c                  |  80 +++
+ lab3/course/src/kernel/lib/utils.c                 |  34 +
+ lab3/course/src/kernel/lock/method.h               |  11 +
+ lab3/course/src/kernel/lock/mod.h                  |   5 +
+ lab3/course/src/kernel/lock/spinlock.c             |  69 ++
+ lab3/course/src/kernel/lock/type.h                 |  10 +
+ lab3/course/src/kernel/main.c                      |  42 ++
+ lab3/course/src/kernel/mem/kvm.c                   | 156 +++++
+ lab3/course/src/kernel/mem/method.h                |  16 +
+ lab3/course/src/kernel/mem/mod.h                   |   6 +
+ lab3/course/src/kernel/mem/pmem.c                  |  63 ++
+ lab3/course/src/kernel/mem/type.h                  | 126 ++++
+ lab3/course/src/kernel/trap/method.h               |  21 +
+ lab3/course/src/kernel/trap/mod.h                  |   7 +
+ lab3/course/src/kernel/trap/plic.c                 |  33 +
+ lab3/course/src/kernel/trap/timer.c                |  46 ++
+ lab3/course/src/kernel/trap/trap.S                 |  87 +++
+ lab3/course/src/kernel/trap/trap_kernel.c          | 149 +++++
+ lab3/course/src/kernel/trap/type.h                 |  28 +
+ lab3/docs/evidence/course-2026-11-04/README.md     |  21 +
+ .../evidence/course-2026-11-04/boot-runtime.log    |  25 +
+ lab3/docs/evidence/course-2026-11-04/build.log     |  16 +
+ .../docs/evidence/course-2026-11-04/fast-build.log |  18 +
+ .../evidence/course-2026-11-04/fast-runtime.log    |  28 +
+ .../docs/evidence/course-2026-11-04/test-build.log |  18 +
+ .../evidence/course-2026-11-04/test-only.patch     |  86 +++
+ .../evidence/course-2026-11-04/test-runtime.log    |  29 +
+ lab4/course/.DS_Store                              | Bin 0 -> 6148 bytes
+ lab4/course/.gitignore                             |   3 +
+ lab4/course/LICENSE                                | 339 ++++++++++
+ lab4/course/Makefile                               | 127 ++++
+ lab4/course/README.md                              | 347 ++++++++++
+ lab4/course/common.mk                              |  27 +
+ lab4/course/kernel.ld                              |  51 ++
+ lab4/course/pictures/01.png                        | Bin 0 -> 100038 bytes
+ lab4/course/registers.xml                          | 129 ++++
+ lab4/course/spec/design.yaml                       |  21 +
+ lab4/course/spec/modules/arch.yaml                 | 154 +++++
+ lab4/course/spec/modules/boot.yaml                 |  37 ++
+ lab4/course/spec/modules/console.yaml              | 114 ++++
+ lab4/course/spec/modules/lock.yaml                 |  61 ++
+ lab4/course/spec/modules/memory.yaml               | 111 ++++
+ lab4/course/spec/modules/process.yaml              |  56 ++
+ lab4/course/spec/modules/toolchain.yaml            |  34 +
+ lab4/course/spec/modules/trap.yaml                 | 120 ++++
+ lab4/course/spec/modules/user.yaml                 |  20 +
+ lab4/course/spec/modules/usertrap.yaml             |  51 ++
+ lab4/course/spec/patches/lab1.yaml                 |  28 +
+ lab4/course/spec/patches/lab2.yaml                 |  38 ++
+ lab4/course/spec/patches/lab3.yaml                 |  29 +
+ lab4/course/spec/patches/lab4.yaml                 |  35 +
+ lab4/course/src/kernel/arch/method.h               | 181 ++++++
+ lab4/course/src/kernel/arch/mod.h                  |   3 +
+ lab4/course/src/kernel/arch/sbi.c                  |  37 ++
+ lab4/course/src/kernel/arch/type.h                 |  58 ++
+ lab4/course/src/kernel/boot/entry.S                |  19 +
+ lab4/course/src/kernel/boot/start.c                |  18 +
+ lab4/course/src/kernel/lib/cpu.c                   |  20 +
+ lab4/course/src/kernel/lib/method.h                |  27 +
+ lab4/course/src/kernel/lib/mod.h                   |   5 +
+ lab4/course/src/kernel/lib/print.c                 |  79 +++
+ lab4/course/src/kernel/lib/type.h                  |  48 ++
+ lab4/course/src/kernel/lib/uart.c                  |  72 +++
+ lab4/course/src/kernel/lib/utils.c                 |  34 +
+ lab4/course/src/kernel/lock/method.h               |  11 +
+ lab4/course/src/kernel/lock/mod.h                  |   5 +
+ lab4/course/src/kernel/lock/spinlock.c             |  52 ++
+ lab4/course/src/kernel/lock/type.h                 |  10 +
+ lab4/course/src/kernel/main.c                      |  60 ++
+ lab4/course/src/kernel/mem/kvm.c                   |  79 +++
+ lab4/course/src/kernel/mem/method.h                |  16 +
+ lab4/course/src/kernel/mem/mod.h                   |   6 +
+ lab4/course/src/kernel/mem/pmem.c                  |  25 +
+ lab4/course/src/kernel/mem/type.h                  | 126 ++++
+ lab4/course/src/kernel/proc/method.h               |   6 +
+ lab4/course/src/kernel/proc/mod.h                  |   5 +
+ lab4/course/src/kernel/proc/proc.c                 |  45 ++
+ lab4/course/src/kernel/proc/swtch.S                |  40 ++
+ lab4/course/src/kernel/proc/type.h                 |  83 +++
+ lab4/course/src/kernel/trap/method.h               |  28 +
+ lab4/course/src/kernel/trap/mod.h                  |   7 +
+ lab4/course/src/kernel/trap/plic.c                 |  33 +
+ lab4/course/src/kernel/trap/timer.c                |  35 +
+ lab4/course/src/kernel/trap/trampoline.S           | 133 ++++
+ lab4/course/src/kernel/trap/trap.S                 |  87 +++
+ lab4/course/src/kernel/trap/trap_kernel.c          | 126 ++++
+ lab4/course/src/kernel/trap/trap_user.c            |  25 +
+ lab4/course/src/kernel/trap/type.h                 |  28 +
+ lab4/course/src/user/initcode.c                    |  10 +
+ lab4/course/src/user/sys.h                         |  30 +
+ lab4/course/src/user/syscall_arch.h                |  80 +++
+ lab4/course/src/user/syscall_num.h                 |   1 +
+ lab4/course/user.ld                                |  40 ++
+ lab5/course/.DS_Store                              | Bin 0 -> 6148 bytes
+ lab5/course/.gitignore                             |   3 +
+ lab5/course/LICENSE                                | 339 ++++++++++
+ lab5/course/Makefile                               | 153 +++++
+ lab5/course/README.md                              | 712 +++++++++++++++++++++
+ lab5/course/common.mk                              |  28 +
+ lab5/course/kernel.ld                              |  59 ++
+ lab5/course/picture/test-1.png                     | Bin 0 -> 19108 bytes
+ lab5/course/picture/test-2(1).png                  | Bin 0 -> 132328 bytes
+ lab5/course/picture/test-2(2).png                  | Bin 0 -> 146692 bytes
+ lab5/course/picture/test-3.png                     | Bin 0 -> 27091 bytes
+ lab5/course/picture/test-4(1).png                  | Bin 0 -> 20599 bytes
+ lab5/course/picture/test-4(2).png                  | Bin 0 -> 19545 bytes
+ lab5/course/picture/test-5(1).png                  | Bin 0 -> 142103 bytes
+ lab5/course/picture/test-5(2).png                  | Bin 0 -> 123735 bytes
+ lab5/course/picture/test-5(3).png                  | Bin 0 -> 47348 bytes
+ lab5/course/picture/test-5(4).png                  | Bin 0 -> 31245 bytes
+ lab5/course/picture/test-5(5).png                  | Bin 0 -> 29239 bytes
+ lab5/course/picture/test-5(6).png                  | Bin 0 -> 40378 bytes
+ lab5/course/picture/test-5(7).png                  | Bin 0 -> 34646 bytes
+ lab5/course/picture/test-5(8).png                  | Bin 0 -> 29497 bytes
+ lab5/course/registers.xml                          | 129 ++++
+ lab5/course/spec/design.yaml                       |  48 ++
+ lab5/course/spec/modules/arch.yaml                 | 173 +++++
+ lab5/course/spec/modules/boot.yaml                 |  56 ++
+ lab5/course/spec/modules/console.yaml              | 117 ++++
+ lab5/course/spec/modules/lock.yaml                 |  62 ++
+ lab5/course/spec/modules/memory.yaml               | 111 ++++
+ lab5/course/spec/modules/process.yaml              |  56 ++
+ lab5/course/spec/modules/syscall.yaml              |  78 +++
+ lab5/course/spec/modules/toolchain.yaml            |  50 ++
+ lab5/course/spec/modules/trap.yaml                 | 124 ++++
+ lab5/course/spec/modules/user.yaml                 |  20 +
+ lab5/course/spec/modules/usertrap.yaml             |  51 ++
+ lab5/course/spec/modules/uvm.yaml                  | 109 ++++
+ lab5/course/spec/patches/lab1.yaml                 |  28 +
+ lab5/course/spec/patches/lab2.yaml                 |  38 ++
+ lab5/course/spec/patches/lab3.yaml                 |  29 +
+ lab5/course/spec/patches/lab4.yaml                 |  35 +
+ lab5/course/spec/patches/lab5.yaml                 | 111 ++++
+ lab5/course/src/kernel/arch/method.h               | 184 ++++++
+ lab5/course/src/kernel/arch/mod.h                  |   3 +
+ lab5/course/src/kernel/arch/sbi.c                  |  57 ++
+ lab5/course/src/kernel/arch/type.h                 |  75 +++
+ lab5/course/src/kernel/boot/entry.S                |  63 ++
+ lab5/course/src/kernel/boot/start.c                |  19 +
+ lab5/course/src/kernel/lib/cpu.c                   |  20 +
+ lab5/course/src/kernel/lib/method.h                |  28 +
+ lab5/course/src/kernel/lib/mod.h                   |   5 +
+ lab5/course/src/kernel/lib/print.c                 |  79 +++
+ lab5/course/src/kernel/lib/type.h                  |  56 ++
+ lab5/course/src/kernel/lib/uart.c                  |  77 +++
+ lab5/course/src/kernel/lib/utils.c                 |  34 +
+ lab5/course/src/kernel/lock/method.h               |  11 +
+ lab5/course/src/kernel/lock/mod.h                  |   5 +
+ lab5/course/src/kernel/lock/spinlock.c             |  52 ++
+ lab5/course/src/kernel/lock/type.h                 |  10 +
+ lab5/course/src/kernel/main.c                      |  64 ++
+ lab5/course/src/kernel/mem/kvm.c                   |  80 +++
+ lab5/course/src/kernel/mem/method.h                |  37 ++
+ lab5/course/src/kernel/mem/mmap.c                  |  40 ++
+ lab5/course/src/kernel/mem/mod.h                   |   6 +
+ lab5/course/src/kernel/mem/pmem.c                  |  25 +
+ lab5/course/src/kernel/mem/type.h                  | 169 +++++
+ lab5/course/src/kernel/mem/uvm.c                   | 146 +++++
+ lab5/course/src/kernel/proc/method.h               |   6 +
+ lab5/course/src/kernel/proc/mod.h                  |   5 +
+ lab5/course/src/kernel/proc/proc.c                 |  43 ++
+ lab5/course/src/kernel/proc/swtch.S                |  40 ++
+ lab5/course/src/kernel/proc/type.h                 |  85 +++
+ lab5/course/src/kernel/syscall/method.h            |  14 +
+ lab5/course/src/kernel/syscall/mod.h               |   5 +
+ lab5/course/src/kernel/syscall/syscall.c           |  82 +++
+ lab5/course/src/kernel/syscall/sysfunc.c           |  64 ++
+ lab5/course/src/kernel/syscall/type.h              |  16 +
+ lab5/course/src/kernel/trap/method.h               |  28 +
+ lab5/course/src/kernel/trap/mod.h                  |   8 +
+ lab5/course/src/kernel/trap/plic.c                 |  38 ++
+ lab5/course/src/kernel/trap/timer.c                |  35 +
+ lab5/course/src/kernel/trap/trampoline.S           | 133 ++++
+ lab5/course/src/kernel/trap/trap.S                 |  87 +++
+ lab5/course/src/kernel/trap/trap_kernel.c          | 127 ++++
+ lab5/course/src/kernel/trap/trap_user.c            |  25 +
+ lab5/course/src/kernel/trap/type.h                 |  37 ++
+ lab5/course/src/user/initcode.c                    |   8 +
+ lab5/course/src/user/sys.h                         |  30 +
+ lab5/course/src/user/syscall_arch.h                |  80 +++
+ lab5/course/src/user/syscall_num.h                 |   6 +
+ lab5/course/user.ld                                |  40 ++
+ lab6/course/.DS_Store                              | Bin 0 -> 6148 bytes
+ lab6/course/.gitignore                             |   3 +
+ lab6/course/LICENSE                                | 339 ++++++++++
+ lab6/course/Makefile                               | 153 +++++
+ lab6/course/README.md                              | 522 +++++++++++++++
+ lab6/course/common.mk                              |  28 +
+ lab6/course/kernel.ld                              |  59 ++
+ lab6/course/picture/proc_state.jpg                 | Bin 0 -> 739974 bytes
+ lab6/course/picture/test-1.png                     | Bin 0 -> 89507 bytes
+ lab6/course/picture/test-2.png                     | Bin 0 -> 259197 bytes
+ lab6/course/picture/test-3.png                     | Bin 0 -> 123410 bytes
+ lab6/course/picture/test-4.png                     | Bin 0 -> 404013 bytes
+ lab6/course/registers.xml                          | 129 ++++
+ lab6/course/spec/design.yaml                       |  20 +
+ lab6/course/spec/modules/arch.yaml                 | 173 +++++
+ lab6/course/spec/modules/boot.yaml                 |  56 ++
+ lab6/course/spec/modules/console.yaml              | 117 ++++
+ lab6/course/spec/modules/lock.yaml                 |  62 ++
+ lab6/course/spec/modules/memory.yaml               | 111 ++++
+ lab6/course/spec/modules/process.yaml              | 149 +++++
+ lab6/course/spec/modules/sleep-timer.yaml          |  35 +
+ lab6/course/spec/modules/syscall.yaml              |  98 +++
+ lab6/course/spec/modules/toolchain.yaml            |  50 ++
+ lab6/course/spec/modules/trap.yaml                 | 133 ++++
+ lab6/course/spec/modules/user.yaml                 |  20 +
+ lab6/course/spec/modules/usertrap.yaml             |  51 ++
+ lab6/course/spec/modules/uvm.yaml                  | 109 ++++
+ lab6/course/spec/patches/lab1.yaml                 |  28 +
+ lab6/course/spec/patches/lab2.yaml                 |  38 ++
+ lab6/course/spec/patches/lab3.yaml                 |  29 +
+ lab6/course/spec/patches/lab4.yaml                 |  35 +
+ lab6/course/spec/patches/lab5.yaml                 | 111 ++++
+ lab6/course/spec/patches/lab6.yaml                 |  20 +
+ lab6/course/src/kernel/arch/method.h               | 184 ++++++
+ lab6/course/src/kernel/arch/mod.h                  |   3 +
+ lab6/course/src/kernel/arch/sbi.c                  |  57 ++
+ lab6/course/src/kernel/arch/type.h                 |  75 +++
+ lab6/course/src/kernel/boot/entry.S                |  63 ++
+ lab6/course/src/kernel/boot/start.c                |  19 +
+ lab6/course/src/kernel/lib/cpu.c                   |  20 +
+ lab6/course/src/kernel/lib/method.h                |  28 +
+ lab6/course/src/kernel/lib/mod.h                   |   5 +
+ lab6/course/src/kernel/lib/print.c                 |  79 +++
+ lab6/course/src/kernel/lib/type.h                  |  56 ++
+ lab6/course/src/kernel/lib/uart.c                  |  77 +++
+ lab6/course/src/kernel/lib/utils.c                 |  34 +
+ lab6/course/src/kernel/lock/method.h               |  18 +
+ lab6/course/src/kernel/lock/mod.h                  |   5 +
+ lab6/course/src/kernel/lock/sleeplock.c            |  21 +
+ lab6/course/src/kernel/lock/spinlock.c             |  52 ++
+ lab6/course/src/kernel/lock/type.h                 |  19 +
+ lab6/course/src/kernel/main.c                      |  64 ++
+ lab6/course/src/kernel/mem/kvm.c                   |  80 +++
+ lab6/course/src/kernel/mem/method.h                |  37 ++
+ lab6/course/src/kernel/mem/mmap.c                  |  40 ++
+ lab6/course/src/kernel/mem/mod.h                   |   6 +
+ lab6/course/src/kernel/mem/pmem.c                  |  25 +
+ lab6/course/src/kernel/mem/type.h                  | 169 +++++
+ lab6/course/src/kernel/mem/uvm.c                   | 146 +++++
+ lab6/course/src/kernel/proc/method.h               |  18 +
+ lab6/course/src/kernel/proc/mod.h                  |   5 +
+ lab6/course/src/kernel/proc/proc.c                 | 169 +++++
+ lab6/course/src/kernel/proc/swtch.S                |  40 ++
+ lab6/course/src/kernel/proc/type.h                 | 114 ++++
+ lab6/course/src/kernel/syscall/method.h            |  18 +
+ lab6/course/src/kernel/syscall/mod.h               |   5 +
+ lab6/course/src/kernel/syscall/syscall.c           |  86 +++
+ lab6/course/src/kernel/syscall/sysfunc.c           |  89 +++
+ lab6/course/src/kernel/syscall/type.h              |  20 +
+ lab6/course/src/kernel/trap/method.h               |  29 +
+ lab6/course/src/kernel/trap/mod.h                  |   8 +
+ lab6/course/src/kernel/trap/plic.c                 |  38 ++
+ lab6/course/src/kernel/trap/timer.c                |  40 ++
+ lab6/course/src/kernel/trap/trampoline.S           | 133 ++++
+ lab6/course/src/kernel/trap/trap.S                 |  87 +++
+ lab6/course/src/kernel/trap/trap_kernel.c          | 127 ++++
+ lab6/course/src/kernel/trap/trap_user.c            |  25 +
+ lab6/course/src/kernel/trap/type.h                 |  37 ++
+ lab6/course/src/user/initcode.c                    |  97 +++
+ lab6/course/src/user/sys.h                         |  30 +
+ lab6/course/src/user/syscall_arch.h                |  80 +++
+ lab6/course/src/user/syscall_num.h                 |  10 +
+ lab6/course/user.ld                                |  40 ++
+ 375 files changed, 21817 insertions(+), 76 deletions(-)
+
+commit 50c7eff629f21f6281c76863b140915bd0643d55
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Wed Nov 4 16:21:29 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Wed Nov 4 16:21:29 2026 +0800
+
+    docs(lab0): record vf2 serial setup
+
+ lab0/docs/evidence/serial-setup-20261104.txt | 10 ++++++++++
+ lab0/docs/reference/README.md                |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+commit d26232e3ef5035fa7488c1091c24b20c1d3993e6
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Wed Nov 4 10:20:52 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Wed Nov 4 10:20:52 2026 +0800
+
+    docs(lab0): record vf2 sd flashing result
+
+ lab0/docs/evidence/image-check-20261103.txt | 7 ++++++-
+ lab0/docs/reference/README.md               | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+commit b41de75545426bf2589d580b69e3169a9c04ab11
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Tue Nov 3 19:26:44 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Tue Nov 3 19:26:44 2026 +0800
+
+    docs(lab0): record verified vf2 image download
+
+ lab0/docs/evidence/image-check-20261103.txt | 13 +++++++++++++
+ lab0/docs/reference/README.md               |  4 +++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+commit 44ee2fa5c05e62bbceca7b68f5728cc03a5a2d27
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Tue Nov 3 14:58:58 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Tue Nov 3 14:58:58 2026 +0800
+
+    docs(lab6): add newly published lab 6 slides
+
+ docs/COURSE_MATERIALS.md                            |   4 ++--
+ docs/COURSE_MATERIALS.sha256                        |   1 +
+ docs/COURSE_SCOPE.md                                |   4 ++--
+ lab6/README.md                                      |   4 +++-
+ lab6/docs/PPT_OVERVIEW.md                           |  20 ++++++++++++++++++++
+ lab6/docs/evidence/reference-verification.txt       |   2 ++
+ lab6/docs/reference/README.md                       |   8 +++++---
+ ...\346\213\224\345\260\226\347\217\255-lab-6.pptx" | Bin 0 -> 1945918 bytes
+ 8 files changed, 35 insertions(+), 8 deletions(-)
+
+commit b09069492c46fe525dc2a8d4cc12ee9eb8376717
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Mon Nov 2 11:32:15 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Mon Nov 2 11:32:15 2026 +0800
+
+    docs(lab6): archive course materials and verification
+
+ docs/COURSE_MATERIALS.md                           |  19 +
+ docs/COURSE_MATERIALS.sha256                       |   6 +
+ docs/COURSE_SCOPE.md                               |   4 +-
+ lab0/docs/reference/README.md                      |   4 +
+ ...346\213\224\345\260\226\347\217\255-lab-0.pptx" | Bin 0 -> 188001 bytes
+ lab1/docs/reference/README.md                      |  11 +
+ ...346\213\224\345\260\226\347\217\255-lab-1.pptx" | Bin 0 -> 593564 bytes
+ lab2/docs/reference/README.md                      |  11 +
+ ...346\213\224\345\260\226\347\217\255-lab-2.pptx" | Bin 0 -> 915099 bytes
+ lab3/docs/reference/README.md                      |  11 +
+ ...346\213\224\345\260\226\347\217\255-lab-3.pptx" | Bin 0 -> 4411604 bytes
+ lab5/docs/evidence/cpu1/build.log                  |   3 +
+ lab5/docs/evidence/cpu1/elf.log                    | 276 ++++++++++
+ lab5/docs/evidence/cpu1/runtime.log                | 593 ++++++++++++++++++++
+ lab5/docs/evidence/cpu2/build.log                  |   3 +
+ lab5/docs/evidence/cpu2/elf.log                    | 276 ++++++++++
+ lab5/docs/evidence/cpu2/runtime.log                | 601 +++++++++++++++++++++
+ lab5/docs/evidence/summary.txt                     |  16 +-
+ lab6/README.md                                     |   1 +
+ lab6/docs/evidence/course-framework-build.log      |  16 +
+ .../evidence/course-framework-patched-probe.log    |  20 +
+ lab6/docs/evidence/reference-verification.txt      |  12 +
+ lab6/docs/reference/README.md                      |  30 +
+ lab6/docs/reference/SHA256SUMS.course-lab6         |  82 +++
+ lab6/docs/reference/course/lab6/.gitignore         |   3 +
+ lab6/docs/reference/course/lab6/LICENSE            | 339 ++++++++++++
+ lab6/docs/reference/course/lab6/Makefile           | 153 ++++++
+ lab6/docs/reference/course/lab6/README.md          | 522 ++++++++++++++++++
+ lab6/docs/reference/course/lab6/common.mk          |  28 +
+ lab6/docs/reference/course/lab6/kernel.ld          |  59 ++
+ .../reference/course/lab6/picture/proc_state.jpg   | Bin 0 -> 739974 bytes
+ lab6/docs/reference/course/lab6/picture/test-1.png | Bin 0 -> 89507 bytes
+ lab6/docs/reference/course/lab6/picture/test-2.png | Bin 0 -> 259197 bytes
+ lab6/docs/reference/course/lab6/picture/test-3.png | Bin 0 -> 123410 bytes
+ lab6/docs/reference/course/lab6/picture/test-4.png | Bin 0 -> 404013 bytes
+ lab6/docs/reference/course/lab6/registers.xml      | 129 +++++
+ lab6/docs/reference/course/lab6/spec/design.yaml   |  20 +
+ .../reference/course/lab6/spec/modules/arch.yaml   | 173 ++++++
+ .../reference/course/lab6/spec/modules/boot.yaml   |  56 ++
+ .../course/lab6/spec/modules/console.yaml          | 117 ++++
+ .../reference/course/lab6/spec/modules/lock.yaml   |  62 +++
+ .../reference/course/lab6/spec/modules/memory.yaml | 111 ++++
+ .../course/lab6/spec/modules/process.yaml          | 149 +++++
+ .../course/lab6/spec/modules/sleep-timer.yaml      |  35 ++
+ .../course/lab6/spec/modules/syscall.yaml          |  98 ++++
+ .../course/lab6/spec/modules/toolchain.yaml        |  50 ++
+ .../reference/course/lab6/spec/modules/trap.yaml   | 133 +++++
+ .../reference/course/lab6/spec/modules/user.yaml   |  20 +
+ .../course/lab6/spec/modules/usertrap.yaml         |  51 ++
+ .../reference/course/lab6/spec/modules/uvm.yaml    | 109 ++++
+ .../reference/course/lab6/spec/patches/lab1.yaml   |  28 +
+ .../reference/course/lab6/spec/patches/lab2.yaml   |  38 ++
+ .../reference/course/lab6/spec/patches/lab3.yaml   |  29 +
+ .../reference/course/lab6/spec/patches/lab4.yaml   |  35 ++
+ .../reference/course/lab6/spec/patches/lab5.yaml   | 111 ++++
+ .../reference/course/lab6/spec/patches/lab6.yaml   |  20 +
+ .../reference/course/lab6/src/kernel/arch/method.h | 184 +++++++
+ .../reference/course/lab6/src/kernel/arch/mod.h    |   3 +
+ .../reference/course/lab6/src/kernel/arch/sbi.c    |  57 ++
+ .../reference/course/lab6/src/kernel/arch/type.h   |  75 +++
+ .../reference/course/lab6/src/kernel/boot/entry.S  |  63 +++
+ .../reference/course/lab6/src/kernel/boot/start.c  |  19 +
+ .../reference/course/lab6/src/kernel/lib/cpu.c     |  20 +
+ .../reference/course/lab6/src/kernel/lib/method.h  |  28 +
+ .../reference/course/lab6/src/kernel/lib/mod.h     |   5 +
+ .../reference/course/lab6/src/kernel/lib/print.c   |  79 +++
+ .../reference/course/lab6/src/kernel/lib/type.h    |  56 ++
+ .../reference/course/lab6/src/kernel/lib/uart.c    |  77 +++
+ .../reference/course/lab6/src/kernel/lib/utils.c   |  34 ++
+ .../reference/course/lab6/src/kernel/lock/method.h |  18 +
+ .../reference/course/lab6/src/kernel/lock/mod.h    |   5 +
+ .../course/lab6/src/kernel/lock/sleeplock.c        |  21 +
+ .../course/lab6/src/kernel/lock/spinlock.c         |  52 ++
+ .../reference/course/lab6/src/kernel/lock/type.h   |  19 +
+ lab6/docs/reference/course/lab6/src/kernel/main.c  |  64 +++
+ .../reference/course/lab6/src/kernel/mem/kvm.c     |  80 +++
+ .../reference/course/lab6/src/kernel/mem/method.h  |  37 ++
+ .../reference/course/lab6/src/kernel/mem/mmap.c    |  40 ++
+ .../reference/course/lab6/src/kernel/mem/mod.h     |   6 +
+ .../reference/course/lab6/src/kernel/mem/pmem.c    |  25 +
+ .../reference/course/lab6/src/kernel/mem/type.h    | 169 ++++++
+ .../reference/course/lab6/src/kernel/mem/uvm.c     | 146 +++++
+ .../reference/course/lab6/src/kernel/proc/method.h |  18 +
+ .../reference/course/lab6/src/kernel/proc/mod.h    |   5 +
+ .../reference/course/lab6/src/kernel/proc/proc.c   | 169 ++++++
+ .../reference/course/lab6/src/kernel/proc/swtch.S  |  40 ++
+ .../reference/course/lab6/src/kernel/proc/type.h   | 114 ++++
+ .../course/lab6/src/kernel/syscall/method.h        |  18 +
+ .../reference/course/lab6/src/kernel/syscall/mod.h |   5 +
+ .../course/lab6/src/kernel/syscall/syscall.c       |  86 +++
+ .../course/lab6/src/kernel/syscall/sysfunc.c       |  89 +++
+ .../course/lab6/src/kernel/syscall/type.h          |  20 +
+ .../reference/course/lab6/src/kernel/trap/method.h |  29 +
+ .../reference/course/lab6/src/kernel/trap/mod.h    |   8 +
+ .../reference/course/lab6/src/kernel/trap/plic.c   |  38 ++
+ .../reference/course/lab6/src/kernel/trap/timer.c  |  40 ++
+ .../course/lab6/src/kernel/trap/trampoline.S       | 133 +++++
+ .../reference/course/lab6/src/kernel/trap/trap.S   |  87 +++
+ .../course/lab6/src/kernel/trap/trap_kernel.c      | 127 +++++
+ .../course/lab6/src/kernel/trap/trap_user.c        |  25 +
+ .../reference/course/lab6/src/kernel/trap/type.h   |  37 ++
+ .../docs/reference/course/lab6/src/user/initcode.c |  97 ++++
+ lab6/docs/reference/course/lab6/src/user/sys.h     |  30 +
+ .../reference/course/lab6/src/user/syscall_arch.h  |  80 +++
+ .../reference/course/lab6/src/user/syscall_num.h   |  10 +
+ lab6/docs/reference/course/lab6/user.ld            |  40 ++
+ 106 files changed, 7395 insertions(+), 5 deletions(-)
+
+commit 73360077999e1a75840bd7ec6a501dfe5be83eec
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Mon Nov 2 10:50:30 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Mon Nov 2 10:50:30 2026 +0800
+
+    docs(lab6): locate course task on lab6 branch
+
+ docs/COURSE_SCOPE.md |   6 +--
+ lab6/README.md       | 102 +++++++++++++++++++++++++++++----------------------
+ 2 files changed, 62 insertions(+), 46 deletions(-)
+
+commit 2a00a525a2bc66e6773054929f3054a7b3c106a5
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Fri Oct 30 20:17:54 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Fri Oct 30 20:17:54 2026 +0800
+
+    test(lab5): add dual-hart regression evidence
+
+ README.md                                          |   2 +-
+ lab5/README.md                                     |   2 +-
+ .../evidence/rechecks/2026-10-30/cpu1/summary.txt  |  16 +
+ .../evidence/rechecks/2026-10-30/cpu2/build.log    |  77 +++
+ .../docs/evidence/rechecks/2026-10-30/cpu2/elf.log | 276 ++++++++++
+ .../evidence/rechecks/2026-10-30/cpu2/runtime.log  | 601 +++++++++++++++++++++
+ .../evidence/rechecks/2026-10-30/cpu2/summary.txt  |  16 +
+ lab5/docs/evidence/rechecks/2026-10-30/summary.txt |  18 +-
+ 8 files changed, 992 insertions(+), 16 deletions(-)
+
+commit b5027464a8dc85e6c21c6194d7baa23d1116c749
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Fri Oct 30 18:42:42 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Fri Oct 30 18:42:42 2026 +0800
+
+    test(lab5): record single-hart verification
+
+ README.md                                          |   4 +-
+ docs/COURSE_SCOPE.md                               |   8 +-
+ lab5/README.md                                     |   2 +-
+ .../evidence/rechecks/2026-10-30/cpu1/build.log    |  77 +++
+ .../docs/evidence/rechecks/2026-10-30/cpu1/elf.log | 276 ++++++++++
+ .../evidence/rechecks/2026-10-30/cpu1/runtime.log  | 593 +++++++++++++++++++++
+ lab5/docs/evidence/rechecks/2026-10-30/summary.txt |  16 +
+ 7 files changed, 969 insertions(+), 7 deletions(-)
+
+commit f78d6374d3d0969d8c424fcbf17213b102a1447f
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Wed Oct 28 18:56:53 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Wed Oct 28 18:56:53 2026 +0800
+
+    docs: refresh course source and Lab 5 evidence
+
+ README.md                                          |   4 +-
+ docs/COURSE_SCOPE.md                               |   8 +-
+ lab5/README.md                                     |   2 +-
+ .../evidence/rechecks/2026-10-28/cpu3/build.log    |   3 +
+ .../docs/evidence/rechecks/2026-10-28/cpu3/elf.log | 276 ++++++++++
+ .../evidence/rechecks/2026-10-28/cpu3/runtime.log  | 609 +++++++++++++++++++++
+ lab5/docs/evidence/rechecks/2026-10-28/summary.txt |  16 +
+ scripts/check.py                                   |   2 +-
+ 8 files changed, 913 insertions(+), 7 deletions(-)
+
+commit 5e24f36d9816e66e1e9b82bce44705f2ca775c15
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Fri Oct 23 09:59:08 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Fri Oct 23 09:59:08 2026 +0800
+
+    feat(lab5): add user heap and syscall support
+
+ ARCHITECTURE.md                          |  30 +-
+ Makefile                                 |   8 +-
+ README.md                                |  20 +-
+ docs/COURSE_SCOPE.md                     |   6 +-
+ docs/DEVELOPMENT.md                      |  10 +-
+ docs/ROADMAP.md                          |   4 +-
+ lab5/Makefile                            |  89 +++++
+ lab5/README.md                           | 108 +++---
+ lab5/boot/dtb.c                          |  17 +
+ lab5/boot/entry.S                        |  56 +++
+ lab5/boot/start.c                        |  17 +
+ lab5/docs/evidence/cpu3/build.log        |  13 +
+ lab5/docs/evidence/cpu3/elf.log          | 276 ++++++++++++++
+ lab5/docs/evidence/cpu3/runtime.log      | 609 +++++++++++++++++++++++++++++++
+ lab5/docs/evidence/manual-2026-10-23.txt |  12 +
+ lab5/docs/evidence/summary.txt           |  16 +
+ lab5/drivers/platform.c                  |  15 +
+ lab5/drivers/plic.c                      |  37 ++
+ lab5/drivers/uart.c                      |  71 ++++
+ lab5/include/bootstate.h                 |  16 +
+ lab5/include/boottrace.h                 |  12 +
+ lab5/include/console.h                   |  15 +
+ lab5/include/dtb.h                       |   6 +
+ lab5/include/memory.h                    |   8 +
+ lab5/include/monitor.h                   |  10 +
+ lab5/include/page.h                      |  39 ++
+ lab5/include/platform.h                  |  29 ++
+ lab5/include/plic.h                      |   8 +
+ lab5/include/process.h                   |  43 +++
+ lab5/include/riscv.h                     |  58 +++
+ lab5/include/sbi.h                       |  10 +
+ lab5/include/selftest.h                  |   8 +
+ lab5/include/spinlock.h                  |  10 +
+ lab5/include/syscall.h                   |  28 ++
+ lab5/include/trap.h                      |  16 +
+ lab5/include/types.h                     |  12 +
+ lab5/include/uart.h                      |  17 +
+ lab5/include/user_api.h                  |  22 ++
+ lab5/include/user_frame.h                |  29 ++
+ lab5/include/user_heap.h                 |  29 ++
+ lab5/include/user_layout.h               |  18 +
+ lab5/include/user_vm.h                   |  48 +++
+ lab5/include/vm.h                        |  49 +++
+ lab5/kernel/bootstate.c                  |  62 ++++
+ lab5/kernel/main.c                       |  60 +++
+ lab5/kernel/spinlock.c                   |  44 +++
+ lab5/lib/console.c                       | 150 ++++++++
+ lab5/lib/memory.c                        |  29 ++
+ lab5/lib/sbi.c                           |  46 +++
+ lab5/linker.ld                           |  34 ++
+ lab5/mm/page.c                           | 250 +++++++++++++
+ lab5/mm/user_heap.c                      | 248 +++++++++++++
+ lab5/mm/user_vm.c                        | 418 +++++++++++++++++++++
+ lab5/mm/vm.c                             | 252 +++++++++++++
+ lab5/monitor/diagnostics.c               | 119 ++++++
+ lab5/monitor/monitor.c                   |  98 +++++
+ lab5/proc/process.c                      | 133 +++++++
+ lab5/syscall/dispatch.c                  |  49 +++
+ lab5/syscall/memory.c                    |  36 ++
+ lab5/tests/selftest.c                    | 101 +++++
+ lab5/tests/user_heap.c                   | 448 +++++++++++++++++++++++
+ lab5/tests/user_memory.c                 | 304 +++++++++++++++
+ lab5/tests/user_process.c                | 149 ++++++++
+ lab5/trap/context.S                      |  34 ++
+ lab5/trap/entry.S                        | 190 ++++++++++
+ lab5/trap/trap.c                         | 141 +++++++
+ lab5/trap/user_entry.S                   | 100 +++++
+ lab5/trap/user_trap.c                    |  62 ++++
+ lab5/user/first.c                        | 144 ++++++++
+ lab5/user/image.S                        |  12 +
+ lab5/user/linker.ld                      |  23 ++
+ lab5/user/register_probe.S               | 141 +++++++
+ lab5/user/start.S                        |  21 ++
+ lab5/user/usys.S                         |  10 +
+ scripts/check.py                         | 160 +++++++-
+ 75 files changed, 5936 insertions(+), 86 deletions(-)
+
+commit a675ccd243785ab9e7a6f57dde8fdaffdae0489b
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Thu Oct 22 22:14:49 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Thu Oct 22 22:14:49 2026 +0800
+
+    docs(lab5): define heap and syscall contracts before implementation
+    
+    Archive the course PDF and specify the free-region list, shared node repository, transactional user mappings, syscall ABI and acceptance cases. Specs are Agent-authored drafts; student explanations and manual operation remain pending.
+
+ README.md                                          |   2 +-
+ docs/COURSE_SCOPE.md                               |  10 +--
+ docs/ROADMAP.md                                    |   4 +-
+ lab5/README.md                                     |  78 ++++++++++++++-------
+ lab5/docs/reference/README.md                      |  16 +++++
+ ...\346\213\224\345\260\226\347\217\255-lab-5.pdf" | Bin 0 -> 309888 bytes
+ lab5/spec/README.md                                |   7 ++
+ lab5/spec/design.yaml                              |  52 ++++++++++++++
+ lab5/spec/modules/heap.yaml                        |  27 +++++++
+ lab5/spec/modules/memory.yaml                      |  23 ++++++
+ lab5/spec/modules/syscall.yaml                     |  19 +++++
+ lab5/spec/patches/lab5.yaml                        |  21 ++++++
+ 12 files changed, 225 insertions(+), 34 deletions(-)
+
+commit 403792774220bd7221cdc7b58afbae8c5d5c1375
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Wed Oct 14 20:14:18 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Wed Oct 14 20:14:18 2026 +0800
+
+    docs(lab4): archive student-provided three-hart runtime evidence
+    
+    Preserve the user-provided terminal transcript, including normal U-mode execution, the expected UART protection fault, kernel recovery, and passing user self-tests. Agent only archived the supplied output and updated its references; personal function-contract explanations remain pending.
+
+ lab4/README.md                                     |   4 +-
+ .../docs/evidence/cpu3/manual-runtime-20261014.log | 185 +++++++++++++++++++++
+ lab4/spec/README.md                                |   2 +
+ 3 files changed, 190 insertions(+), 1 deletion(-)
+
+commit 477b8881ea52803d056047da4905be8eab48935f
+Author:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+AuthorDate: Tue Oct 13 21:38:25 2026 +0800
+Commit:     张璞格 <zpg@LAPTOP-JVDAI2F6.localdomain>
+CommitDate: Tue Oct 13 21:38:25 2026 +0800
+
+    feat(lab4): run isolated user processes with verified trap round trips
+    
+    Implement the prior Agent specification in an independent Lab 4 snapshot: PCB, user Sv39 space, protected shared trampoline, kernel context, five minimal calls and contained user faults. Route UART to the process owner and preserve every hart timer. Validate actual U-mode execution and integer-register preservation, six fault modes, production cross-page copy checks, allocation rollback, resource balance and UART arrival during U execution on 1/2/3/8 CPUs; Lab 1-3 regressions also pass. Student contract explanations and manual records remain pending. Physical board setup is deferred.
+
+ ARCHITECTURE.md                         |  56 ++--
+ Makefile                                |   8 +-
+ README.md                               |  26 +-
+ docs/COURSE_SCOPE.md                    |   2 +-
+ docs/DEVELOPMENT.md                     |  16 +-
+ docs/ROADMAP.md                         |   6 +-
+ lab0/docs/reference/README.md           |   2 +-
+ lab1/docs/evidence/cpu1/build.log       |  30 +-
+ lab1/docs/evidence/cpu1/runtime.log     |   2 +-
+ lab1/docs/evidence/cpu2/build.log       |  30 +-
+ lab1/docs/evidence/cpu2/runtime.log     |   6 +-
+ lab1/docs/evidence/cpu3/build.log       |  30 +-
+ lab1/docs/evidence/cpu3/runtime.log     |  24 +-
+ lab1/docs/evidence/cpu8/build.log       |  30 +-
+ lab1/docs/evidence/cpu8/runtime.log     |  48 ++--
+ lab1/docs/evidence/summary.txt          |   2 +-
+ lab2/docs/evidence/cpu1/build.log       |  38 +--
+ lab2/docs/evidence/cpu1/runtime.log     |   2 +-
+ lab2/docs/evidence/cpu2/build.log       |  38 +--
+ lab2/docs/evidence/cpu2/runtime.log     |   2 +-
+ lab2/docs/evidence/cpu3/build.log       |  38 +--
+ lab2/docs/evidence/cpu3/runtime.log     |   2 +-
+ lab2/docs/evidence/cpu8/build.log       |  38 +--
+ lab2/docs/evidence/cpu8/runtime.log     |  50 ++--
+ lab2/docs/evidence/summary.txt          |   2 +-
+ lab3/docs/evidence/cpu1/build.log       |  40 +--
+ lab3/docs/evidence/cpu1/runtime.log     |   2 +-
+ lab3/docs/evidence/cpu2/build.log       |  40 +--
+ lab3/docs/evidence/cpu2/runtime.log     |  14 +-
+ lab3/docs/evidence/cpu3/build.log       |  40 +--
+ lab3/docs/evidence/cpu3/runtime.log     |  44 +--
+ lab3/docs/evidence/cpu8/build.log       |  40 +--
+ lab3/docs/evidence/cpu8/runtime.log     |  60 ++--
+ lab3/docs/evidence/summary.txt          |   2 +-
+ lab4/Makefile                           |  89 ++++++
+ lab4/README.md                          | 191 +++++++------
+ lab4/boot/dtb.c                         |  17 ++
+ lab4/boot/entry.S                       |  56 ++++
+ lab4/boot/start.c                       |  17 ++
+ lab4/docs/evidence/cpu1/build.log       |   5 +
+ lab4/docs/evidence/cpu1/elf.log         | 245 +++++++++++++++++
+ lab4/docs/evidence/cpu1/runtime.log     | 412 ++++++++++++++++++++++++++++
+ lab4/docs/evidence/cpu2/build.log       |   5 +
+ lab4/docs/evidence/cpu2/elf.log         | 245 +++++++++++++++++
+ lab4/docs/evidence/cpu2/runtime.log     | 420 ++++++++++++++++++++++++++++
+ lab4/docs/evidence/cpu3/build.log       |   5 +
+ lab4/docs/evidence/cpu3/elf.log         | 245 +++++++++++++++++
+ lab4/docs/evidence/cpu3/runtime.log     | 428 +++++++++++++++++++++++++++++
+ lab4/docs/evidence/cpu8/build.log       |   5 +
+ lab4/docs/evidence/cpu8/elf.log         | 245 +++++++++++++++++
+ lab4/docs/evidence/cpu8/runtime.log     | 468 ++++++++++++++++++++++++++++++++
+ lab4/docs/evidence/standalone-build.log | 128 +++++++++
+ lab4/docs/evidence/summary.txt          |  42 +++
+ lab4/drivers/platform.c                 |  15 +
+ lab4/drivers/plic.c                     |  37 +++
+ lab4/drivers/uart.c                     |  71 +++++
+ lab4/include/bootstate.h                |  16 ++
+ lab4/include/boottrace.h                |  12 +
+ lab4/include/console.h                  |  15 +
+ lab4/include/dtb.h                      |   6 +
+ lab4/include/memory.h                   |   8 +
+ lab4/include/monitor.h                  |  10 +
+ lab4/include/page.h                     |  39 +++
+ lab4/include/platform.h                 |  29 ++
+ lab4/include/plic.h                     |   8 +
+ lab4/include/process.h                  |  37 +++
+ lab4/include/riscv.h                    |  58 ++++
+ lab4/include/sbi.h                      |  10 +
+ lab4/include/selftest.h                 |   8 +
+ lab4/include/spinlock.h                 |  10 +
+ lab4/include/syscall.h                  |  17 ++
+ lab4/include/trap.h                     |  16 ++
+ lab4/include/types.h                    |  12 +
+ lab4/include/uart.h                     |  17 ++
+ lab4/include/user_frame.h               |  29 ++
+ lab4/include/user_layout.h              |  16 ++
+ lab4/include/user_vm.h                  |  33 +++
+ lab4/include/vm.h                       |  49 ++++
+ lab4/kernel/bootstate.c                 |  62 +++++
+ lab4/kernel/main.c                      |  60 ++++
+ lab4/kernel/spinlock.c                  |  44 +++
+ lab4/lib/console.c                      | 150 ++++++++++
+ lab4/lib/memory.c                       |  29 ++
+ lab4/lib/sbi.c                          |  46 ++++
+ lab4/linker.ld                          |  34 +++
+ lab4/mm/page.c                          | 250 +++++++++++++++++
+ lab4/mm/user_vm.c                       | 254 +++++++++++++++++
+ lab4/mm/vm.c                            | 252 +++++++++++++++++
+ lab4/monitor/diagnostics.c              | 119 ++++++++
+ lab4/monitor/monitor.c                  |  80 ++++++
+ lab4/proc/process.c                     | 128 +++++++++
+ lab4/spec/design.yaml                   |   1 +
+ lab4/spec/modules/syscall.yaml          |   2 +-
+ lab4/spec/patches/lab4.yaml             |   8 +-
+ lab4/syscall/dispatch.c                 |  43 +++
+ lab4/tests/selftest.c                   | 101 +++++++
+ lab4/tests/user_memory.c                | 142 ++++++++++
+ lab4/tests/user_process.c               | 112 ++++++++
+ lab4/trap/context.S                     |  34 +++
+ lab4/trap/entry.S                       | 190 +++++++++++++
+ lab4/trap/trap.c                        | 141 ++++++++++
+ lab4/trap/user_entry.S                  | 100 +++++++
+ lab4/trap/user_trap.c                   |  62 +++++
+ lab4/user/first.c                       |  77 ++++++
+ lab4/user/image.S                       |  12 +
+ lab4/user/linker.ld                     |  23 ++
+ lab4/user/register_probe.S              | 141 ++++++++++
+ lab4/user/start.S                       |  21 ++
+ scripts/check.py                        | 148 +++++++++-
+ 109 files changed, 6830 insertions(+), 692 deletions(-)

@@ -1,0 +1,133 @@
+{
+  "source": "evidence/ram-demo-cpu2.log",
+  "source_sha256": "aa2ca66798c3e5b4358c70edb0de85ac382169fc51bf8bb203f74a21e2dcf345",
+  "rows": [
+    {
+      "policy": "first",
+      "request": "3",
+      "result": "OK",
+      "bitmap": "###...##...#####",
+      "free": "6",
+      "gaps": "2",
+      "largest": "3"
+    },
+    {
+      "policy": "first",
+      "request": "5",
+      "result": "NO",
+      "bitmap": "###...##...#####",
+      "free": "6",
+      "gaps": "2",
+      "largest": "3"
+    },
+    {
+      "policy": "best",
+      "request": "3",
+      "result": "OK",
+      "bitmap": "......##########",
+      "free": "6",
+      "gaps": "1",
+      "largest": "6"
+    },
+    {
+      "policy": "best",
+      "request": "5",
+      "result": "OK",
+      "bitmap": "#####.##########",
+      "free": "1",
+      "gaps": "1",
+      "largest": "1"
+    },
+    {
+      "policy": "first",
+      "request": "2",
+      "result": "OK",
+      "bitmap": "##....##...#####",
+      "free": "7",
+      "gaps": "2",
+      "largest": "4"
+    },
+    {
+      "policy": "first",
+      "request": "4",
+      "result": "OK",
+      "bitmap": "########...#####",
+      "free": "3",
+      "gaps": "1",
+      "largest": "3"
+    },
+    {
+      "policy": "first",
+      "request": "3",
+      "result": "OK",
+      "bitmap": "################",
+      "free": "0",
+      "gaps": "0",
+      "largest": "0"
+    },
+    {
+      "policy": "best",
+      "request": "2",
+      "result": "OK",
+      "bitmap": "......####.#####",
+      "free": "7",
+      "gaps": "2",
+      "largest": "6"
+    },
+    {
+      "policy": "best",
+      "request": "4",
+      "result": "OK",
+      "bitmap": "####..####.#####",
+      "free": "3",
+      "gaps": "2",
+      "largest": "2"
+    },
+    {
+      "policy": "best",
+      "request": "3",
+      "result": "NO",
+      "bitmap": "####..####.#####",
+      "free": "3",
+      "gaps": "2",
+      "largest": "2"
+    },
+    {
+      "policy": "first",
+      "request": "3",
+      "result": "OK",
+      "bitmap": "###...##...#####",
+      "free": "6",
+      "gaps": "2",
+      "largest": "3"
+    },
+    {
+      "policy": "first",
+      "request": "5",
+      "result": "NO",
+      "bitmap": "###...##...#####",
+      "free": "6",
+      "gaps": "2",
+      "largest": "3"
+    },
+    {
+      "policy": "best",
+      "request": "3",
+      "result": "OK",
+      "bitmap": "......##########",
+      "free": "6",
+      "gaps": "1",
+      "largest": "6"
+    },
+    {
+      "policy": "best",
+      "request": "5",
+      "result": "OK",
+      "bitmap": "#####.##########",
+      "free": "1",
+      "gaps": "1",
+      "largest": "1"
+    }
+  ],
+  "limits": "Controlled continuous virtual-address allocation, not physical fragmentation or general allocator performance."
+}

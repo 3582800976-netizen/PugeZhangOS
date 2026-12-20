@@ -1,0 +1,108 @@
+<INTERRUPT>
+StarFive # 
+StarFive # printenv kernel_addr_r fdt_addr_r fdt_high fdtfile
+kernel_addr_r=0x40200000
+fdt_addr_r=0x46000000
+fdt_high=0xffffffffffffffff
+fdtfile=jh7110-starfive-visionfive-2-v1.3b.dtb
+StarFive # help loady
+loady - load binary file over serial line (ymodem mode)
+
+Usage:
+loady [ addr [ baud ] ]
+    - load binary file over serial line at address 'addr' with baudrate 'baud'
+StarFive # mmc dev 1
+switch to partitions #0, OK
+mmc1 is current device
+StarFive # part list mmc 1
+
+Partition Map for MMC device 1  --   Partition Type: EFI
+
+Part	Start LBA	End LBA		Name
+	Attributes
+	Type GUID
+	Partition GUID
+  1	0x00001000	0x00001fff	"starfive_visionfive_2_u-boot-spl"
+	attrs:	0x0000000000000000
+	type:	2e54b353-1271-4842-806f-e436d6af6985
+	guid:	d45d5ce2-1015-486a-abd2-aac3d073278c
+  2	0x00002000	0x00003fff	"starfive_visionfive_2_u-boot"
+	attrs:	0x0000000000000000
+	type:	816e2db1-6fe4-4797-b3ff-2de37cb85318
+	guid:	8020d67a-1c9f-40af-94b8-aaa2c4a8c109
+  3	0x00004000	0x00035fff	"EFI System"
+	attrs:	0x0000000000000000
+	type:	c12a7328-f81f-11d2-ba4b-00a0c93ec93b
+	type:	system
+	guid:	833f9cf7-d8b7-4742-bf2f-fc84d98cdf5f
+  4	0x00036000	0x06b0fb33	"Root Partition"
+	attrs:	0x0000000000000000
+	type:	0fc63daf-8483-4772-8e79-3d69d8477de4
+	type:	linux
+	guid:	0a5d7122-84a6-436a-baf9-5926cdcdd0e8
+StarFive # ls mmc 1:3 /
+            EFI/
+            dtb/
+  3885438   System.map-6.12.5-starfive
+            dtbs/
+            extlinux/
+            grub/
+ 17157303   initrd.img-6.12.5-starfive
+      417   uEnv_CM.txt
+      424   uEnv_Lite_emmc.txt
+      419   uEnv_Lite.txt
+      419   uEnv.txt
+   260474   config-6.12.5-starfive
+ 10440372   vmlinuz-6.12.5-starfive
+
+8 file(s), 5 dir(s)
+
+StarFive # ls mmc 1:4 /boot/
+<DIR>       4096 .
+<DIR>       4096 ..
+StarFive # ls mmc 1:3 /dtb/
+            ./
+            ../
+            canaan/
+            starfive/
+            spacemit/
+            allwinner/
+            microchip/
+            sophgo/
+            thead/
+            sifive/
+
+0 file(s), 10 dir(s)
+
+StarFive # ls mmc 1:3 /dtbs/
+            ./
+            ../
+            6.12.5-starfive/
+
+0 file(s), 3 dir(s)
+
+StarFive # ls mmc 1:3 /dtb/starfive/
+            ./
+            ../
+    32191   jh7110-pine64-star64.dtb
+    13648   jh7100-beaglev-starlight.dtb
+    31442   jh7110-deepcomputing-fml13v01.dtb
+    13756   jh7100-starfive-visionfive-v1.dtb
+    37567   jh7110-starfive-visionfive-2-v1.2a.dtb
+    31809   jh7110-milkv-mars.dtb
+    37952   jh7110-starfive-visionfive-2-v1.3b.dtb
+
+7 file(s), 2 dir(s)
+
+StarFive # load mmc 1:3 0x50000000 /dtb/starfive/jh7110-starfive-visionfive-2-v1.3b.dtb
+37952 bytes read in 11 ms (3.3 MiB/s)
+StarFive # fdt addr 0x50000000
+StarFive # fdt rsvmem print
+index		   start		    size
+------------------------------------------------
+StarFive # fdt print /reserved-memory
+libfdt fdt_path_offset() returned FDT_ERR_NOTFOUND
+StarFive # setenv fdt_high 0xffffffffffffffff
+StarFive # loady 0x40200000 115200
+## Ready for binary (ymodem) download to 0x40200000 at 115200 bps...
+C

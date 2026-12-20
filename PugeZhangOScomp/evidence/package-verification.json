@@ -1,0 +1,8 @@
+{
+  "archive_extract": "PASS",
+  "manifest": "PASS",
+  "clean_make_all": "PASS",
+  "entry": "0x80200000",
+  "shell_roundtrip": "PASS",
+  "official_score": null
+}

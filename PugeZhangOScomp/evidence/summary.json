@@ -1,0 +1,216 @@
+{
+  "kind": "local-regression",
+  "official_score": null,
+  "results": [
+    {
+      "case": "virtio-test_1-cpu1",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_1-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_2-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_3-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_4-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_extra_io-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_extra_mem-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-test_extra_diag-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-demo-cpu1",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-demo-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-shell-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "virtio-shell-remount",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_1-cpu1",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_1-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_2-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_3-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_4-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_extra_io-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_extra_mem-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-test_extra_diag-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-demo-cpu1",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-demo-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-shell-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "ram-ram-reboot",
+      "status": "PASS"
+    },
+    {
+      "case": "linux-smoke-cpu1",
+      "status": "PASS"
+    },
+    {
+      "case": "linux-smoke-cpu2",
+      "status": "PASS"
+    },
+    {
+      "case": "vf2-cross-build",
+      "status": "PASS"
+    }
+  ],
+  "started_utc": "2026-12-17T17:44:03Z",
+  "tested_sources": {
+    "Makefile": "108715d56212795ae52fb5a890c5b5ad83eb60fa932c43730329958799c619c4",
+    "common.mk": "0a3a94ac3fa1fa0ceaa0c13cd26e47700eedbede22e443cbad4504feb916ec36",
+    "kernel/arch/method.h": "d42b3d57cfd0e131460a8b9269d24c3786e0e494984d0d80e51c2de41fcb6d8a",
+    "kernel/arch/mod.h": "0f6d66dfe2e014c3fb055b16accfa62dd633e3a03c4a405e9e57226b9480e8f7",
+    "kernel/arch/sbi.c": "0a40349f562b4c67380c55c1c3d2b77267f1b29489f0c6c92f885b1a4ca4b4bd",
+    "kernel/arch/type.h": "dbcfcca2d0700e82c3055223b0623aec73a0ddaa7de7c6e2bb9a61ab0f8f1e04",
+    "kernel/boot/entry.S": "e4cf89c84e9c1369490841d2d03cff220a2671a451b4f2a93ab6044edc5dcada",
+    "kernel/boot/start.c": "3d65f1ce5c9de9bb796676ceaa81e0b2b0fa15240b5982cb1639b2453a88d5a2",
+    "kernel/fs/bitmap.c": "0dcaf10560689a0280da8154c14fa6e94baf96200a503223bcfd10978d3991aa",
+    "kernel/fs/buf.c": "2999bc6afbafeb38e6af0fd392abcef9c799405d0d41f392b3dba31fb418a1a6",
+    "kernel/fs/dentry.c": "a64db706f2e6c1771c482cc835d71b6f4c8a5b6554eb02bd80f0c5b95f18845f",
+    "kernel/fs/device.c": "d284df8c378db680395ce63c6d2a60e528677f797ae3cefa30626a134a8a7f39",
+    "kernel/fs/fs.c": "0d6dfd6d9f9aea0e62a199070371d6e937f7f6b9e9309dcaabff216f92f54cbd",
+    "kernel/fs/inode.c": "02b785ae95d3ce1a153fd57c9196f88fe70f851f43003b5ad7e5c234e8e42d9a",
+    "kernel/fs/method.h": "5e11f32f7b40a6d803748c3c584c272b05f4305170730ceabdee8fc979cef536",
+    "kernel/fs/mod.h": "ab2d658ff21b6fdbdadcb5a8783e933100179d103c70e67c22255e201e432e5e",
+    "kernel/fs/ram_image.S": "b709c680b0d2b27013e9ddeaedfb4a9c012bca41dda973e3612e4f7d3b02af0f",
+    "kernel/fs/ramdisk.c": "697b21e9b29c9e42c1822094520ec82d952f2d3085f9adb8e9d42eb2fb7ae8a3",
+    "kernel/fs/sdio.c": "bdefa6500419e0d9264abda61827b78f649fd9869c2377b196780af33c6c775c",
+    "kernel/fs/type.h": "8864846054e791f154d5144fb6a24ee581b431031919efa7edb23c946b832d90",
+    "kernel/fs/virtio.c": "f1202b8db976b6aee995967900f16e4496f33bf3ad08cf6aa0e526f629b141c9",
+    "kernel/lib/console.c": "2aadc95754842bc06762ed6ef94f12c0b96e8d6b90f86ff152d06556b330ca5f",
+    "kernel/lib/cpu.c": "f979eca66766bcc5c70b5a2db07934e58c478aae0d71711552f5808e9403bd22",
+    "kernel/lib/method.h": "3b23f412197e9b54e6f4fdd1bc469cce361db4db46b50f5c4c8a036644deb831",
+    "kernel/lib/mod.h": "825f522deaa8cf2cf42674a0d9fd5abdf28df43329f7ba9ff73a333982a03add",
+    "kernel/lib/print.c": "1182446cd27883aa57c00526dea4821dae8b14816dd18196a22f33bda3adda3a",
+    "kernel/lib/type.h": "200ff707db1fc5313ba583f0c95e86f9ec461fa919f459eb7cf301da344542c8",
+    "kernel/lib/uart.c": "8b8cb07e9b104d02b177d51debb2bc3ebf0f18c824029db8d4be849b602fa61c",
+    "kernel/lib/utils.c": "a50dcb317017937315cc1459aeb111200c8eee61c4f1586fa246efa957982b7b",
+    "kernel/lock/method.h": "d404e441055d727f2bf457c9f1040c59949275507db3db3e13d4eb622db2904e",
+    "kernel/lock/mod.h": "640410f3a06cde326cb28eb78e1620e1140273dc295ca32da49db61ea8b99393",
+    "kernel/lock/sleeplock.c": "28063f40b4a83494849cfe663867498efd2da4a3df37411a303bdfd07f4756f7",
+    "kernel/lock/spinlock.c": "6842fce5b4b189fb9097bce937b7f52e3f684442ef24743d804d979d72ac3826",
+    "kernel/lock/type.h": "b2fdea0244ffe05ad098f2d72ac72d69743f66bccb8cb80131a47173e1126b71",
+    "kernel/main.c": "012a691e56879ab09eb658dad197db7efd59788b204bdc8044c5bb596dc3e9c9",
+    "kernel/mem/kvm.c": "2c3f4886f0cc11666fde38ef2ece21710d81cd6e024cb71c8a1c343fb7bdfed5",
+    "kernel/mem/method.h": "a877686324ca377a446442806cfd6c60aa633535ee894aa305d6588eab3a04cd",
+    "kernel/mem/mmap.c": "4aa6fb5814fa656d63362cb00e935347424ffe54fcfda35104a8ad060953503b",
+    "kernel/mem/mod.h": "29433ff5693cfee91c8613f8642e1166b5bc9964249729ae9994ddef2b9efa6c",
+    "kernel/mem/pmem.c": "3a3254b0d37e65484e0f536062a75756a1079dd50a58cdaf5e2e609b8f0f06e0",
+    "kernel/mem/type.h": "9c92d800e4bde8a0bf1ec26755098df74304f256029511f970d868e67cc25f1b",
+    "kernel/mem/uvm.c": "9bb10b24245a0af12419d661e2eecb08c9f70dc52f86d05efca8668eb6d876b2",
+    "kernel/mem/view.h": "28ff6dc075605cf1f3fc780465bbe58de4e901ffbfd57409c29a40ea5c54ec73",
+    "kernel/proc/exec.c": "abd05de67a0a2a10d47cf0505db7aad2387cb0daf5022dd3eac068c99e2d0e79",
+    "kernel/proc/method.h": "49ac46f3b0cc08bf8f44e2e612300f1d5f7c61ab466f19cfb731e3f6eec4532f",
+    "kernel/proc/mod.h": "cc3b8fff8708f8a7d1bb064a4b491d8d7e7ffd42b187c78b0bf373d3406b76a9",
+    "kernel/proc/proc.c": "35a404c708a524c6f53ab2b483a4e7ad22ccda07f4ca50a64545ec3b1ce27a58",
+    "kernel/proc/swtch.S": "5df6b2d9ff244d807e7feacd8601601d75bbc6e35a021504e611a1c5b9c0f603",
+    "kernel/proc/type.h": "28b256944a04e49cab162ef592843462647e69a1fe952bc34fbaca9d7e719d88",
+    "kernel/syscall/linux.c": "6f91cc4da5057770d246e452367cfe7d109fecde4cadbe8716a450d79b649ae1",
+    "kernel/syscall/method.h": "1fb352e29d14bf3edb8739f0f3d2670363d86f53047d8df5eeae950aff401098",
+    "kernel/syscall/mod.h": "1a24035551142b6cbe9fae984df6eb79be523cc84650e320b311cef57aff76be",
+    "kernel/syscall/syscall.c": "2bdbe40951e9f3bf02861a9acfc3fa657a34c2de46fe6afb14afcde9266bc65f",
+    "kernel/syscall/sysfunc.c": "6f0df0a69d1ddbc373bcdbd2df4a993fea14aced5947db468ac20fe6b4d19b8a",
+    "kernel/syscall/type.h": "9dac6d66425ff1b500835969b09fe822a93eec24141db2763d7b712f2510997d",
+    "kernel/trap/method.h": "94ec0207ecc4f949fb280c3c1e86fd7b7ab2c436cd4d0e8f7bee57244d71530f",
+    "kernel/trap/mod.h": "ea168e63b424bc219330f05303360b8d1fc3996bc1d8b7ce058a248fcf4326ad",
+    "kernel/trap/plic.c": "092f186e3bc88f2a94cfe390efe1ee8ec8246ca04fd31951dfdb4678067944f6",
+    "kernel/trap/timer.c": "e8f78aaf6509cde50de6307c0080dda7169b62ebe01be7417117d911a64e8702",
+    "kernel/trap/trampoline.S": "91328c66d2549b55e69ce8e5321c5454a098940061a0330977ef1d0db0633f17",
+    "kernel/trap/trap.S": "47a1575350e24866c08688f1a16d506a9f8b798365c599e818947ed7fa875d9e",
+    "kernel/trap/trap_kernel.c": "5589892e1c5c5a0543cd4896383062e68acba7a93f2a40a64c249a1885d687fb",
+    "kernel/trap/trap_user.c": "86ff4f23ade0c52b4fa8a8c3875e4edc4d4c886997153833ccff1d59f7abd90b",
+    "kernel/trap/type.h": "ff33aeafe5a9018db81fbb7bb57e11f7e6d0706f8a239bda3b4f43994c629aac",
+    "linker/kernel.ld": "0fd158d5a73fdf46eb4bdaaa52dac38f83ee90cc30b7fea719b18509c0325278",
+    "linker/user.ld": "8dd89146b80f2a6a6919281b47e1c000f1491cf717f268f2de1aba16afa8a391",
+    "linker/user_test.ld": "9c647fbc3c9da2feee913c557545ca5bb27fb589a5881544ca77c662fd764763",
+    "scripts/generate_materials.py": "90de375aed36eecb08439bde8b6461dd3b92083c49676a50ff971ff4922fb81b",
+    "scripts/materials-requirements.txt": "4afa1477281378ca2f2e27722c8f6f657e11f0234558023748f4bac71505e26f",
+    "scripts/package.py": "23990f7296b79907540178b63f651ae8dd51a0cacd8bcf2cee0697dd809101c9",
+    "tests/course_regression.py": "67ba810d29292ef6ebadbd17cb3077fd30451d9af68f5769358d8e69147bb130",
+    "tests/run_checks.py": "2c7f7bbb633a03c38031f6a846354d4faf1b045d55d916f8ee585188e23333b1",
+    "tests/verify_package.py": "668f468fd0b772d274152ca7b6fd45ece253373421ad13c291daf33dbc397c02",
+    "tools/mkfs/mkfs.c": "0db6b1d59e13aa937bec4d83ce1fd8321f220f9ffb932509ebef01052e0a75db",
+    "tools/mkfs/mkfs.h": "121f60c2874990075b9ebf5468fcc344e07d87ec07d6398a4ffe6637fb9caca7",
+    "user/diag.c": "b595eaf550eb484eef302fc70286e59c5373bc2c75e8aa05f334347d90482d39",
+    "user/help.c": "93dbedd4f1f272a465767f513c517bc33ef7ffac9ccd74eabf56ef8cab276bd5",
+    "user/help.h": "da450c2b246efefff596e19789f4d55e16a1c17a6313558df4dd0ec15a0759c1",
+    "user/initcode.c": "c6ab3da4dcb2089ddf08eb0ced34c3deecc9e85ff308b9d156281aa5e592137d",
+    "user/linux_smoke.c": "964aa8b210bb81c645c9fcb42227da4bfb007de655c78df4c72734084c3367b2",
+    "user/memview.c": "8eda4d9a5b7f345a871b35bbd57d061086cbe868e40cf2687cfd5e41ea3b87c9",
+    "user/shell.c": "d8afe9d6c3b6ffd557658b6452db639a596c7da7d2a1e89288199d788b15f8b6",
+    "user/sys.h": "5147650039d4558ae33de739b6578d6936ba006143844a0a872742e55500f569",
+    "user/syscall.c": "81eb13d7117ff8f1f195ea3e1c85ebf9f3244d65a43084eec95de3b8f66c18c9",
+    "user/syscall_arch.h": "f47eb34bce7e8eaaa1f840521119bcc70af9563fbf09d97ea14cdbce2b9a4639",
+    "user/syscall_num.h": "d597cbf7a7b43c8bccd82a4fd0dbab54dbdad29e09a96ed307ff2d863f9447eb",
+    "user/test_1.c": "3035428850e1f471f5e9e06c4fffdfb48e57e6e1c2187c75d1b4ed40136381c7",
+    "user/test_2.c": "71036ede3c50bbac83e36f642deff17a9f81243697a743aaee7001fede1421ef",
+    "user/test_3.c": "8aa6dda9fc989dc2475d56d08bb603f9a02053788d50877ac2dd72556b5c8cfd",
+    "user/test_4.c": "af82d40f6530021ef9a78d11c258cf9860e3feef9cf7864d5a685c967085ab9e",
+    "user/test_extra_diag.c": "9d77a7f4c06c993a5f33addca562ba56ca2e1cbb792a379193f6fdd97bcaeb93",
+    "user/test_extra_io.c": "b05ff33da39984aec6c0ad5dbbf61f564748db46a9cc383717b9a144073486d9",
+    "user/test_extra_mem.c": "6fd29402db17617ddc57e6621e243ee9e17f0fd98650150ac81946b8b0ba4e0e"
+  },
+  "status": "PASS",
+  "finished_utc": "2026-12-17T17:44:32Z",
+  "environment": {
+    "riscv64-linux-gnu-gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "qemu-system-riscv64": "QEMU emulator version 5.1.0"
+  }
+}
